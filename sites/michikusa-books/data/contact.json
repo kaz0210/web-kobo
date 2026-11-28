@@ -1,0 +1,5 @@
+{
+  "_説明": "問い合わせ先。formEndpoint が空のあいだは、送信するとメールアプリが開きます（静的サイトのため）。Formspree などのフォームサービスを使うときは、そのURLを formEndpoint に書くだけで切り替わります。",
+  "email": "hello@michikusa-books.example",
+  "formEndpoint": ""
+}

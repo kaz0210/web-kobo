@@ -1,0 +1,445 @@
+/*
+ * みちくさ書店だけのスタイル。
+ * ① :root で共通トークンを上書きして雰囲気を決める
+ * ② 足りない見た目だけ、下に mk-（みちくさ）で始まるクラスを足す
+ *
+ * 色の理由（docs/design-principles.md の④）
+ *   - 生成り（オフホワイト）… 紙の本のページ。白より目にやさしい背景
+ *   - 濃紺 … インクの色。文字・リンク・ボタン
+ *   - テラコッタ … 栞（しおり）の色。「今週の1冊」の栞や小見出しなど、目印だけに使う
+ *
+ * 色を変えたら `node scripts/check-contrast.mjs michikusa` を実行する。
+ * このサイトだけで使う組み合わせ（下の --mk-*）は、check-contrast の対象外なので
+ * 実測値をコメントに残している（どれも WCAG 2.2 AA を満たす）。
+ */
+:root {
+  --color-bg: #fbf8f1;               /* 生成り */
+  --color-surface: #f3ecdf;          /* 少し濃い生成り（交互のセクション） */
+  --color-text: #1d2433;             /* 14.6:1（生成りの上） */
+  --color-text-muted: #525868;       /* 6.7:1 / 面の上で 6.0:1 */
+  --color-primary: #1f3a64;          /* 濃紺。10.7:1 */
+  --color-accent: #b4552f;           /* テラコッタ（飾り） */
+  --color-border: #e4dccb;
+  --color-border-strong: #8a8272;    /* 3.6:1 */
+  --color-grid: #eee6d6;
+
+  --color-warning-bg: #f8e9d6;
+  --color-warning-text: #6b3014;     /* 8.6:1 */
+
+  --color-mark-1: #b4552f;           /* 栞のテラコッタ */
+  --color-mark-2: #1f3a64;           /* インクの濃紺 */
+  --color-mark-3: #c9a24a;           /* 古い紙の金茶 */
+
+  --font-heading: var(--font-serif);
+  --radius: 6px;
+
+  /* このサイトだけの色 */
+  --mk-terracotta-ink: #9a4426;      /* 文字にするテラコッタ。6.1:1 / 面の上で 5.5:1 */
+  --mk-closed: #8f3b20;              /* 休業日のバッジ（白文字 7.5:1） */
+  --mk-awning: #2f5f9e;              /* 略図の「青いひさし」（背景との比 6.1:1） */
+}
+
+/* 長い文字（メールアドレスなど）がスマホではみ出さないように */
+.key-facts dd {
+  overflow-wrap: anywhere;
+}
+
+/* 小見出しの上の小さなラベル（栞の色） */
+.mk-eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--mk-terracotta-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.mk-note {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.mk-narrow {
+  max-width: 40rem;
+}
+
+/* ---- ヒーロー：スマホの1画面目に「本日の営業」まで入るよう、余白は控えめ ---- */
+.mk-hero {
+  padding-block: var(--space-4) var(--space-5);
+}
+.mk-hero__title {
+  margin-bottom: var(--space-1);
+}
+.mk-hero__lead {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-base);
+}
+
+/* ---- 本日の営業状況（<shop-status>） ---- */
+.mk-status {
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+/* 左端の栞 */
+.mk-status::before {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  top: -1px;
+  width: 10px;
+  height: 36px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.mk-status p {
+  margin: 0;
+}
+.mk-status__date {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.mk-status__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+.mk-status__badge {
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.9;
+}
+.mk-status--before .mk-status__badge {
+  background: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.mk-status--after .mk-status__badge,
+.mk-status--closed .mk-status__badge {
+  background: var(--mk-closed);
+}
+.mk-status__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+.mk-status__detail {
+  font-weight: 600;
+}
+.mk-hero .key-facts {
+  margin-top: var(--space-3);
+}
+
+/* ---- 今週の1冊 ---- */
+.mk-pick {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 30rem) {
+  .mk-pick {
+    grid-template-columns: 5.5rem 1fr;
+    gap: var(--space-3);
+  }
+}
+.mk-pick__title {
+  margin-bottom: var(--space-1);
+}
+.mk-pick__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.mk-pick__comment {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+}
+.mk-pick__comment p {
+  margin: 0;
+}
+.mk-pick__comment footer {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* 仮の表紙（画像の代わりに CSS で描く。縦書きのタイトル＋栞） */
+.mk-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  aspect-ratio: 2 / 3;
+  padding: var(--space-3) var(--space-2);
+  border-radius: 2px 6px 6px 2px;
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  box-shadow: inset 6px 0 0 rgb(0 0 0 / 0.18), var(--shadow-raised);
+  font-family: var(--font-serif);
+  writing-mode: vertical-rl;
+  transition: transform var(--duration) var(--ease);
+}
+.mk-cover__title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.mk-cover__author {
+  font-size: 0.75rem;
+}
+.mk-cover::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  right: 22%;
+  width: 8px;
+  height: 28px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.mk-pick:hover .mk-cover {
+  transform: rotate(-2deg) translateY(-2px);
+}
+
+/* ---- テーマ棚：スマホでは横にめくって眺める、広い画面では3列 ---- */
+.mk-shelves {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 18rem);
+  gap: var(--space-3);
+  margin: 0 calc(var(--space-3) * -1);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-3);
+}
+@media (min-width: 48rem) {
+  .mk-shelves {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: var(--space-2) 0 0;
+    overflow: visible;
+  }
+}
+.mk-shelf {
+  scroll-snap-align: start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+}
+.mk-shelf:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-raised);
+}
+.mk-shelf p {
+  margin: 0;
+}
+.mk-shelf__no {
+  color: var(--mk-terracotta-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.mk-shelf__title {
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+/* ---- イベント ---- */
+.mk-event .button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.mk-event__when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--mk-terracotta-ink);
+  font-weight: 700;
+}
+.mk-event__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+.mk-event__facts li {
+  padding: 0 var(--space-2);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+.mk-event__status {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+/* ---- 営業日と行き方 ---- */
+.mk-visit {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 48rem) {
+  .mk-visit {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mk-week {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-strong);
+}
+.mk-week__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.mk-week__row:first-child {
+  font-weight: 700;
+}
+.mk-week__hours {
+  text-align: right;
+}
+.mk-week__row.is-closed .mk-week__hours {
+  color: var(--mk-closed);
+  font-weight: 700;
+}
+.mk-week__note {
+  display: block;
+  color: var(--mk-terracotta-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.mk-access-lead {
+  font-size: var(--text-lg);
+}
+.mk-route {
+  padding-left: 1.5em;
+}
+.mk-map {
+  margin: 0;
+}
+.mk-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.mk-map figcaption {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.mk-map__station { fill: var(--color-primary); }
+.mk-map__street { stroke: var(--color-border-strong); stroke-width: 14; stroke-linecap: round; fill: none; opacity: 0.35; }
+.mk-map__cross { stroke: var(--color-border-strong); stroke-width: 10; fill: none; opacity: 0.3; }
+.mk-map__route { stroke: var(--color-accent); stroke-width: 4; stroke-dasharray: 8 6; fill: none; }
+.mk-map__awning { fill: var(--mk-awning); }
+.mk-map__shop { fill: var(--color-bg); stroke: var(--color-border-strong); }
+.mk-map__label { fill: var(--color-text); font-size: 13px; font-weight: 700; }
+.mk-map__label--invert { fill: var(--color-primary-contrast); }
+.mk-map__small { fill: var(--color-text); font-size: 12px; }
+.mk-map__shopname { font-weight: 700; }
+
+/* ---- 問い合わせフォーム ---- */
+.mk-form {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.mk-form__field {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.mk-form__field > label,
+.mk-form__field > legend {
+  padding: 0;
+  font-weight: 700;
+}
+.mk-form__req {
+  margin-left: var(--space-1);
+  color: var(--mk-terracotta-ink);
+  font-size: var(--text-sm);
+}
+.mk-form input[type="text"],
+.mk-form input[type="email"],
+.mk-form textarea {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+.mk-form__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.mk-form__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+.mk-form__choice:has(input:checked) {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  font-weight: 700;
+}
+.mk-form__choice input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+}
+.mk-form__how {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.mk-form .button {
+  justify-self: start;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 要点パネルの中のメールアドレスは、普通の文字の大きさに */
+.key-facts dd.mk-email {
+  font-size: var(--text-base);
+}
