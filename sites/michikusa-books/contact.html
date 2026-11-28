@@ -6,6 +6,17 @@
   <meta name="site-root" content="./">
   <title>取り置き・お問い合わせ｜みちくさ書店</title>
   <meta name="description" content="本の取り置き、イベントのご予約、その他のお問い合わせ。24時間受付、返信は翌営業日までにお送りします。">
+  <link rel="canonical" href="https://kaz0210.github.io/web-kobo/sites/michikusa-books/contact.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- SNS で共有されたときの表示（OGP）。og:url と og:image は公開先の絶対URL -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="みちくさ書店">
+  <meta property="og:title" content="取り置き・お問い合わせ｜みちくさ書店">
+  <meta property="og:description" content="本の取り置き、イベントのご予約、その他のお問い合わせ。24時間受付、返信は翌営業日までにお送りします。">
+  <meta property="og:url" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/contact.html">
+  <meta property="og:image" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../../shared/css/shared.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -18,9 +29,9 @@
         <h1>取り置き・お問い合わせ</h1>
         <p>24時間受け付けています。返信は<strong>翌営業日まで</strong>にお送りします。</p>
 
-        <dl class="key-facts">
-          <div><dt>本の取り置き</dt><dd>1週間・お支払いはご来店時</dd></div>
-          <div><dt>メール</dt><dd class="mk-email"><a href="mailto:hello@michikusa-books.example">hello@michikusa-books.example</a></dd></div>
+        <dl class="mk-facts">
+          <div><dt>本の取り置き</dt><dd data-shop="holdRule">1週間・お支払いはご来店時</dd></div>
+          <div><dt>メール</dt><dd><a data-shop="email" href="mailto:hello@michikusa-books.example">hello@michikusa-books.example</a></dd></div>
         </dl>
 
         <!--
@@ -29,6 +40,12 @@
             フォームサービスを使うときは data/contact.json の formEndpoint にURLを書くだけで切り替わります。
           JavaScript が動かないときは、下の action（mailto）で送られます。
         -->
+        <noscript>
+          <p class="mk-alert">JavaScript が無効のため、送信するとメールアプリが開かない場合があります。そのときは上のメールアドレスへ直接お送りください。</p>
+        </noscript>
+
+        <p id="form-alert" class="mk-alert" role="alert" tabindex="-1" hidden>送信できませんでした。通信状況を確かめてもう一度お試しいただくか、上のメールアドレスへ直接お送りください。</p>
+
         <form class="mk-form" action="mailto:hello@michikusa-books.example" method="post" enctype="text/plain">
           <fieldset class="mk-form__field">
             <legend>ご用件</legend>
@@ -41,12 +58,14 @@
 
           <div class="mk-form__field">
             <label for="f-name">お名前 <span class="mk-form__req">必須</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+            <p id="f-name-error" class="mk-form__error"></p>
           </div>
 
           <div class="mk-form__field">
             <label for="f-email">メールアドレス <span class="mk-form__req">必須</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-error">
+            <p id="f-email-error" class="mk-form__error"></p>
           </div>
 
           <div class="mk-form__field">
@@ -59,9 +78,22 @@
             <textarea id="f-message" name="message" rows="5" placeholder="例：著者名、冊数、イベントの参加人数など"></textarea>
           </div>
 
+          <!-- いたずら送信よけ（人には見えない欄。ここに入力があると送信サービス側で無視される） -->
+          <div class="mk-honeypot" aria-hidden="true">
+            <label for="f-gotcha">この欄は空のままにしてください</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <p class="mk-form__how">送信ボタンを押すと、メールアプリが開きます。内容を確認してそのまま送信してください。</p>
+          <p class="mk-form__privacy">いただいたお名前・メールアドレスは、お問い合わせへの返信と取り置き・ご予約の連絡にだけ使います。</p>
           <button class="button" type="submit">送信する</button>
         </form>
+
+        <!-- 送信できたときの表示（フォームサービスを使うときだけ出る） -->
+        <section id="form-receipt" class="mk-receipt" hidden>
+          <h2 tabindex="-1">お問い合わせを受け付けました</h2>
+          <p>まだ取り置き・ご予約の確定ではありません。翌営業日までに、お店からメールでご連絡します。</p>
+        </section>
       </div>
     </main>
 

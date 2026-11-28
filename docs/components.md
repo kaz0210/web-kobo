@@ -14,6 +14,7 @@
 | カード一覧 | `<card-list src="…" limit="3" variant="ruled">` | `[{ date?, title, body?, url?, mark? }]` | お知らせ・メニュー・実績など |
 | タブ切り替え | `<tab-panels label="…">` ＋ 中に `<section data-tab="名前">` | （HTMLに直接書く） | 種類・フロア・学年などの切り替え |
 
+- `notice-bar` に `time-zone="Asia/Tokyo"` を付けると、期限 `until` をその地域の日付で判定する（省略すると見ている人の端末の日付）。1分ごとに確かめ直す
 - `notice-bar` の `level` は `important`（重要）/ `warning`（注意）/ `info`（お知らせ）
 - `card-list` の `variant="ruled"` は影の代わりに罫線で区切る版。`mark` は 1〜3 で付箋のような色の目印
 
