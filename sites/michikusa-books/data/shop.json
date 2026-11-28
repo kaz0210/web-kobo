@@ -1,0 +1,10 @@
+{
+  "_説明": "お店の基本情報。ヒーロー・フッター・問い合わせ先・検索エンジン向けの情報（JSON-LD）はここから作られます。HTMLに書いてある同じ文字は、JavaScriptが動かないときの予備です（data-shop が付いた所は自動で置き換わります）。",
+  "name": "みちくさ書店",
+  "description": "店主ひとりの選書と、小さな読書イベントの本屋。桜並木駅 南口から徒歩4分。",
+  "url": "https://kaz0210.github.io/web-kobo/sites/michikusa-books/",
+  "email": "hello@michikusa-books.example",
+  "access": "桜並木駅 南口から徒歩4分",
+  "holdRule": "1週間・お支払いはご来店時",
+  "replyRule": "24時間受付・返信は翌営業日まで"
+}

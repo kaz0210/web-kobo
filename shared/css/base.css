@@ -19,6 +19,8 @@ body {
   line-height: var(--line-height);
   color: var(--color-text);
   background: var(--color-bg);
+  /* 日本語を文節で折り返す（対応ブラウザのみ。iOS Safari・Firefox では従来どおり） */
+  word-break: auto-phrase;
 }
 
 h1, h2, h3, h4 {

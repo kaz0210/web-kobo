@@ -6,6 +6,18 @@
   <meta name="site-root" content="./">
   <title>みちくさ書店｜桜並木駅南口から徒歩4分の小さな本屋</title>
   <meta name="description" content="店主ひとりの選書と、小さな読書イベントの本屋。本日の営業時間、今週の1冊、テーマ棚、イベント情報をお知らせします。">
+  <link rel="canonical" href="https://kaz0210.github.io/web-kobo/sites/michikusa-books/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- SNS で共有されたときの表示（OGP）。og:url と og:image は公開先の絶対URL -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="みちくさ書店">
+  <meta property="og:title" content="みちくさ書店｜桜並木駅南口から徒歩4分の小さな本屋">
+  <meta property="og:description" content="店主ひとりの選書と、小さな読書イベントの本屋。本日の営業時間、今週の1冊、テーマ棚、イベント情報をお知らせします。">
+  <meta property="og:url" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/">
+  <meta property="og:image" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 検索エンジン向けの構造化データ（BookStore）は js/shop-info.js が data/ から作って入れる -->
   <link rel="stylesheet" href="../../shared/css/shared.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -24,7 +36,8 @@
         7. 取り置き・お問い合わせへの案内
     -->
     <main id="main">
-      <notice-bar src="data/notices.json"></notice-bar>
+      <!-- time-zone：お知らせの期限（until）を日本時間で判定する -->
+      <notice-bar src="data/notices.json" time-zone="Asia/Tokyo"></notice-bar>
 
       <!-- 2. ヒーロー：来店前の「開いてる？どこ？」をこの中で解決する -->
       <section class="hero mk-hero" aria-labelledby="hero-title">
@@ -36,13 +49,14 @@
             本日の営業状況。js/shop-status.js が data/hours.json から計算して中身を差し替える。
             下に書いてあるのは JavaScript が動かないときの表示（通常の営業時間）。
           -->
-          <shop-status src="data/hours.json">
+          <shop-status hours="data/hours.json" shop="data/shop.json">
             <dl class="key-facts">
               <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
               <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
               <div><dt>定休日</dt><dd>毎週水曜</dd></div>
-              <div><dt>場所</dt><dd>桜並木駅 南口から徒歩4分</dd></div>
+              <div><dt>場所</dt><dd data-shop="access">桜並木駅 南口から徒歩4分</dd></div>
             </dl>
+            <noscript><p class="mk-note">JavaScript が無効のため、通常の営業時間を表示しています。臨時休業・時間変更は表示できないので、ご来店前にメールでお確かめください。</p></noscript>
           </shop-status>
 
           <div class="hero__actions">
@@ -65,11 +79,11 @@
         <div class="container">
           <p class="mk-eyebrow">店主の選書</p>
           <h2 id="pick-title">今週の1冊</h2>
-          <book-pick src="data/books.json"></book-pick>
+          <book-pick src="data/books.json"><noscript><p>今週の1冊の表示には JavaScript が必要です。店頭でもご紹介しています。</p></noscript></book-pick>
         </div>
       </section>
 
-      <!-- 4. テーマ棚（中身は data/books.json の shelves）。スマホでは横にめくって眺める -->
+      <!-- 4. テーマ棚（中身は data/books.json の shelves）。カードではなく罫線で区切って並べる -->
       <section class="section" id="shelves" aria-labelledby="shelves-title">
         <div class="container">
           <p class="mk-eyebrow">今月のテーマ棚</p>
@@ -83,7 +97,7 @@
         <div class="container">
           <p class="mk-eyebrow">週末・今月のイベント</p>
           <h2 id="events-title">小さな読書イベント</h2>
-          <event-list src="data/events.json"></event-list>
+          <event-list src="data/events.json"><noscript><p>イベント一覧の表示には JavaScript が必要です。お問い合わせフォームかメールでお尋ねください。</p></noscript></event-list>
           <p class="mk-note">ご予約・お問い合わせは<a href="contact.html?type=event">専用フォーム</a>から（24時間受付・返信は翌営業日まで）。</p>
         </div>
       </section>
@@ -94,17 +108,19 @@
           <div>
             <h2 id="hours-title">営業日</h2>
             <!-- この先7日間の営業時間（data/hours.json から自動で作る） -->
-            <week-hours src="data/hours.json"></week-hours>
-            <dl class="key-facts">
-              <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
-              <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
-              <div><dt>定休日</dt><dd>毎週水曜</dd></div>
-            </dl>
+            <!-- この先7日間と通常の営業時間（data/hours.json から作る）。中身は JavaScript が動かないときの予備 -->
+            <week-hours src="data/hours.json">
+              <dl class="mk-facts">
+                <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
+                <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
+                <div><dt>定休日</dt><dd>毎週水曜</dd></div>
+              </dl>
+            </week-hours>
           </div>
 
           <div id="access">
             <h2>駅からの道順</h2>
-            <p class="mk-access-lead"><strong>桜並木駅 南口から徒歩4分</strong></p>
+            <p class="mk-access-lead"><strong data-shop="access">桜並木駅 南口から徒歩4分</strong></p>
             <ol class="mk-route">
               <li>南口を出て、駅前商店街に入ります。</li>
               <li>商店街をまっすぐ進みます。</li>
@@ -137,20 +153,20 @@
       <section class="section section--alt" aria-labelledby="hold-title">
         <div class="container">
           <h2 id="hold-title">本の取り置き・お問い合わせ</h2>
-          <div class="grid">
-            <article class="card mark mark--1">
-              <h3 class="card__title">本の取り置き</h3>
-              <p class="card__body">フォームまたはメールで書名をお知らせいただくと、<strong>1週間</strong>店頭でお取り置きします。お支払いはご来店時です。</p>
-            </article>
-            <article class="card mark mark--2">
-              <h3 class="card__title">イベント予約・その他</h3>
-              <p class="card__body">専用フォームから<strong>24時間受付</strong>。返信は翌営業日までにお送りします。</p>
-            </article>
-          </div>
+          <dl class="mk-rules">
+            <div>
+              <dt>本の取り置き</dt>
+              <dd>フォームまたはメールで書名をお知らせいただくと、<strong>1週間</strong>店頭でお取り置きします。お支払いはご来店時です。</dd>
+            </div>
+            <div>
+              <dt>イベント予約・その他</dt>
+              <dd>専用フォームから<strong>24時間受付</strong>。返信は翌営業日までにお送りします。</dd>
+            </div>
+          </dl>
           <div class="hero__actions">
             <a class="button" href="contact.html">フォームで問い合わせる</a>
-            <a class="button button--outline" href="mailto:hello@michikusa-books.example">メールで送る</a>
           </div>
+          <p class="mk-note">メールの場合：<a data-shop="email" href="mailto:hello@michikusa-books.example">hello@michikusa-books.example</a></p>
         </div>
       </section>
     </main>

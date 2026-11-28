@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- みちくさ書店のファビコン：濃紺の本と、テラコッタの栞（オリジナル） -->
+  <rect x="5" y="3" width="22" height="26" rx="3" fill="#1f3a64"/>
+  <rect x="5" y="3" width="4" height="26" rx="1.5" fill="#16294a"/>
+  <path d="M19 3h5v14l-2.5-2.2L19 17z" fill="#c0643d"/>
+</svg>

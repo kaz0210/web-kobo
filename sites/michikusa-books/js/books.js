@@ -46,12 +46,12 @@ class BookShelves extends HTMLElement {
       this.replaceChildren(
         h(
           "ul",
-          { class: "mk-shelves", tabindex: "0", "aria-label": "今月のテーマ棚（スマホでは横にスクロールできます）" },
+          { class: "mk-shelves" },
           shelves.map((s, i) =>
             h(
               "li",
               { class: `mk-shelf mark mark--${[1, 2, 3].includes(s.mark) ? s.mark : (i % 3) + 1}` },
-              h("p", { class: "mk-shelf__no" }, `棚 ${i + 1}`),
+              h("p", { class: "mk-shelf__no" }, `棚 ${String(i + 1).padStart(2, "0")}`),
               h("h3", { class: "mk-shelf__title" }, s.title),
               h("p", { class: "mk-shelf__desc" }, s.desc),
             ),
