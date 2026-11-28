@@ -4,6 +4,10 @@
  *   .section   … 上下に余白をとった区切り
  *   .stack     … 子要素を縦に等間隔で並べる
  *   .grid      … カードなどを自動で折り返して並べる
+ *     .grid--ruled   … すき間の代わりに罫線で区切る（方眼・誌面風）
+ *   .surface--graph … 背景に方眼を敷く
+ *
+ * カード型か罫線型かの選び方は docs/design-principles.md の②を参照。
  */
 .container {
   width: 100%;
@@ -27,6 +31,29 @@
   display: grid;
   gap: var(--space-4);
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+}
+
+/* 罫線で区切るグリッド：外枠と、セルの右・下の線で方眼のように見せる */
+.grid--ruled {
+  gap: 0;
+  border-top: 1px solid var(--color-border-strong);
+  border-left: 1px solid var(--color-border-strong);
+}
+/* .grid. を重ねているのは、.card などの部品の角丸・影より優先させるため */
+.grid.grid--ruled > * {
+  border-right: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 方眼の背景（飾り）。上に置くカードなどは白い面にして読みやすくする */
+.surface--graph {
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
 }
 
 /* ページ全体：フッターを下に押し下げる */

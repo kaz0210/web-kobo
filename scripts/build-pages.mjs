@@ -7,6 +7,7 @@
  *
  * やること
  *   1. sites/ 内の JSON がすべて正しく読めるか確認（壊れていたら止める）
+ *      あわせて色のコントラストが WCAG 2.2 AA を満たすか確認（足りなければ止める）
  *   2. shared/ と sites/ を _site/ にコピー（中身は変換しない）
  *   3. サイト一覧ページ _site/index.html を作る
  */
@@ -14,6 +15,7 @@ import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promi
 import { existsSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkAll } from "./check-contrast.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "_site");
@@ -36,6 +38,15 @@ async function checkJson(dir) {
 await checkJson(join(ROOT, "sites"));
 if (errors.length) {
   console.error("✖ JSON の書き方に誤りがあります:\n  " + errors.join("\n  "));
+  process.exit(1);
+}
+
+// 1-2. コントラストチェック（詳しくは node scripts/check-contrast.mjs）
+const lowContrast = (await checkAll())
+  .filter((s) => s.label.startsWith("sites/"))
+  .flatMap((s) => s.results.filter((r) => r.ok === false).map((r) => `${s.label}: ${r.desc} ${r.ratio.toFixed(2)}:1（必要 ${r.need}:1）`));
+if (lowContrast.length) {
+  console.error("✖ 色のコントラストが足りません（WCAG 2.2 AA）:\n  " + lowContrast.join("\n  "));
   process.exit(1);
 }
 

@@ -7,3 +7,6 @@
 import "./components/site-header.js";
 import "./components/site-footer.js";
 import "./components/card-list.js";
+import "./components/notice-bar.js";
+import "./components/link-grid.js";
+import "./components/tab-panels.js";

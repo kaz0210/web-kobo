@@ -1,0 +1,8 @@
+[
+  {
+    "level": "info",
+    "text": "お知らせ帯の見本です。data/notices.json を [] にすると消えます。",
+    "url": "about.html",
+    "linkText": "詳しく"
+  }
+]

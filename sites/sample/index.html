@@ -15,16 +15,36 @@
   <div class="page">
     <site-header></site-header>
 
-    <main>
+    <main id="main">
+      <!-- 時間で変わる最重要情報（data/notices.json。期限 until を過ぎると自動で消える） -->
+      <notice-bar src="data/notices.json"></notice-bar>
+
       <section class="hero">
         <div class="container">
           <h1>サンプル喫茶 こもれび</h1>
           <p class="hero__lead">木漏れ日の下で、ゆっくり一杯。</p>
-          <a class="button" href="menu.html">メニューを見る</a>
+          <!-- 来る前に一番知りたいこと（営業時間・定休日・場所）をヒーローの中に -->
+          <dl class="key-facts">
+            <div><dt>営業時間</dt><dd>8:00〜18:00</dd></div>
+            <div><dt>定休日</dt><dd>火曜日</dd></div>
+            <div><dt>場所</dt><dd>駅から徒歩5分</dd></div>
+          </dl>
+          <div class="hero__actions">
+            <a class="button" href="menu.html">メニューを見る</a>
+            <a class="button button--outline" href="about.html#access">行き方を見る</a>
+          </div>
         </div>
       </section>
 
       <section class="section">
+        <div class="container">
+          <h2>よく見られている情報</h2>
+          <!-- 中身は data/shortcuts.json を編集する -->
+          <link-grid src="data/shortcuts.json"></link-grid>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="news">
         <div class="container">
           <h2>お知らせ</h2>
           <!-- 中身は data/news.json を編集する -->

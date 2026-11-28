@@ -5,19 +5,39 @@
  * 各サイトは sites/<サイト名>/css/site.css で同じ変数を上書きすれば
  * 見た目を変えられます（このファイルは直接いじらない）。
  *
+ * 色の組み合わせは WCAG 2.2 AA を満たすように選んでいます。
+ * 色を変えたら `node scripts/check-contrast.mjs` で確認してください。
+ * 考え方は docs/design-principles.md にあります。
+ *
  * ⚠ ここを変えると全サイトに影響します。
  *    影響範囲は `node scripts/shared-usage.mjs` で確認できます。
  */
 :root {
-  /* ---- 色 ---- */
-  --color-primary: #2f6fde;        /* メインの色（リンク・ボタン） */
+  /* ---- 色：基本（白基調） ---- */
+  --color-primary: #1f5fcf;          /* メインの色（リンク・ボタン）。白の上で 4.5:1 以上 */
   --color-primary-contrast: #ffffff; /* メインの色の上に置く文字色 */
-  --color-accent: #f2a541;         /* アクセント */
-  --color-text: #1f2328;           /* 本文 */
-  --color-text-muted: #5b636e;     /* 補足テキスト */
-  --color-bg: #ffffff;             /* ページ背景 */
-  --color-surface: #f5f7fa;        /* カードなどの面 */
-  --color-border: #dde2e8;         /* 線 */
+  --color-accent: #f2a541;           /* 飾りのアクセント（文字には使わない） */
+  --color-text: #1f2328;             /* 本文 */
+  --color-text-muted: #545c66;       /* 補足テキスト。surface の上でも 4.5:1 以上 */
+  --color-bg: #ffffff;               /* ページ背景 */
+  --color-surface: #f4f6f9;          /* 薄いグレーの面（セクションの背景など） */
+  --color-border: #dde2e8;           /* 飾りの線（区切り） */
+  --color-border-strong: #8a939e;    /* 意味のある線（入力欄・罫線グリッドの外枠）。3:1 以上 */
+  --color-focus: var(--color-primary); /* キーボード操作時の枠。3:1 以上 */
+  --color-grid: #e3e8ee;             /* 方眼の線（背景の飾り） */
+
+  /* ---- 色：お知らせ帯（背景と文字はセットで使う） ---- */
+  --color-info-bg: #e8f0fd;
+  --color-info-text: #163f8c;
+  --color-warning-bg: #fff3d1;
+  --color-warning-text: #5c3d00;
+  --color-important-bg: #fde8e8;
+  --color-important-text: #8a1c1c;
+
+  /* ---- 色：付箋のような目印（飾り専用。この上に文字を置かない） ---- */
+  --color-mark-1: #ff5c9d;
+  --color-mark-2: #1fb3d6;
+  --color-mark-3: #ffc928;
 
   /* ---- 文字 ---- */
   --font-sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
@@ -26,10 +46,10 @@
   --font-heading: var(--font-sans);
 
   --text-sm: 0.875rem;
-  --text-base: 1rem;
+  --text-base: 1rem;     /* 本文は 16px より小さくしない */
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
-  --text-2xl: 2.5rem;
+  --text-2xl: clamp(1.75rem, 1.2rem + 2.5vw, 2.25rem); /* スマホでは少し小さく */
   --line-height: 1.8;
   --line-height-tight: 1.3;
 
@@ -44,5 +64,23 @@
   /* ---- 形・幅 ---- */
   --radius: 8px;
   --shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.04);
-  --content-width: 960px;
+  --shadow-raised: 0 2px 6px rgb(0 0 0 / 0.1), 0 8px 20px rgb(0 0 0 / 0.06);
+  --content-width: 1040px;
+  --grid-size: 24px;     /* 方眼1マスの大きさ */
+
+  /* ---- 押しやすさ ---- */
+  --tap-min: 44px;       /* 押せるものの最小の高さ・幅（WCAG 2.2 推奨） */
+
+  /* ---- 動き（引き算の動き：この2つの長さだけを使う） ---- */
+  --duration-fast: 150ms;
+  --duration: 250ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* 「視差効果を減らす」設定の人には動きを止める */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration: 0ms;
+  }
 }

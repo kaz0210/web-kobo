@@ -1,10 +1,15 @@
 /*
  * サンプル喫茶 こもれび だけのスタイル。
  * 共通トークンを上書きして、あたたかい色と明朝体の見出しにしている。
+ *   - 茶色 … コーヒーと木のぬくもり（メインの色）
+ *   - 目印の色 … 季節限定の品に付ける「おすすめ」の付箋（飾り専用）
  */
 :root {
   --color-primary: #8a5a2b;
   --color-accent: #d9a441;
   --color-surface: #f8f3ec;
+  --color-grid: #efe6da;
+  --color-mark-1: #e07a3f;
+  --color-mark-2: #7a9a3a;
   --font-heading: var(--font-serif);
 }

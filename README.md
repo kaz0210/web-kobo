@@ -3,10 +3,16 @@
 いろいろな Web サイトをくり返し作るための作業場です。
 ビルド不要の静的サイト（HTML / CSS / 少しの JavaScript）で、GitHub Pages にそのまま公開できます。
 
+どのサイトも **「迷わせない・ストレスがない・必然性がある」** を目指して作ります。
+考え方とルールは [docs/design-principles.md](docs/design-principles.md)、使える部品は [docs/components.md](docs/components.md) にまとめています。
+
 ## フォルダ構成
 
 ```
 web-kobo/
+├─ docs/
+│  ├─ design-principles.md … デザイン指針（最初に読む）
+│  └─ components.md        … 共通部品の一覧と書き方
 ├─ shared/                 … 全サイト共通（ここを変えると全サイトに影響）
 │  ├─ css/
 │  │  ├─ shared.css        … 共通CSSの入口（ページはこれだけ読む）
@@ -19,8 +25,11 @@ web-kobo/
 │     ├─ components/       … 共通部品（1部品 = 1ファイル）
 │     │  ├─ site-header.js … <site-header> サイト名とメニュー
 │     │  ├─ site-footer.js … <site-footer> コピーライト
-│     │  └─ card-list.js   … <card-list>  JSONからカードを並べる
-│     └─ lib/              … 部品が使う小さな道具（データ読み込みなど）
+│     │  ├─ card-list.js   … <card-list>  JSONからカードを並べる
+│     │  ├─ notice-bar.js  … <notice-bar> 最上部のお知らせ帯
+│     │  ├─ link-grid.js   … <link-grid>  アイコン付きカードグリッド
+│     │  └─ tab-panels.js  … <tab-panels> タブ切り替え
+│     └─ lib/              … 部品が使う小さな道具（データ読み込み・アイコンなど）
 ├─ templates/
 │  └─ basic/               … 新しいサイトのひな形
 ├─ sites/
@@ -28,6 +37,7 @@ web-kobo/
 ├─ scripts/
 │  ├─ new-site.mjs         … テンプレートから新しいサイトを作る
 │  ├─ shared-usage.mjs     … 共通部品がどのサイトで使われているか調べる
+│  ├─ check-contrast.mjs   … 色の読みやすさ（WCAG 2.2 AA）を調べる
 │  └─ build-pages.mjs      … 公開用ファイルを _site/ にまとめる
 └─ .github/workflows/pages.yml … main に push すると GitHub Pages に公開
 ```
@@ -41,6 +51,8 @@ sites/<サイト名>/
 ├─ js/main.js             … このサイトだけの動き
 └─ data/
    ├─ site.json           … サイト名・メニュー・フッターの一言
+   ├─ notices.json        … 最上部のお知らせ帯（無い日は [] にする）
+   ├─ shortcuts.json      … よく使うメニュー（アイコン付きカード）
    └─ news.json など       … くり返し出てくる一覧のデータ
 ```
 
@@ -50,7 +62,8 @@ sites/<サイト名>/
 | --- | --- |
 | 文章・ページの並び | `sites/<サイト名>/*.html` |
 | お知らせ・メニューなどの一覧 | `sites/<サイト名>/data/*.json` |
-| そのサイトの色や文字 | `sites/<サイト名>/css/site.css` の `:root` |
+| 臨時のお知らせ（休業・締切など） | `sites/<サイト名>/data/notices.json` |
+| そのサイトの色や文字 | `sites/<サイト名>/css/site.css` の `:root`（変えたら `check-contrast` を実行） |
 | 全サイト共通の部品や初期値 | `shared/`（先に影響範囲を確認） |
 
 ## 使い方
@@ -78,6 +91,16 @@ python3 -m http.server 8000
 
 ブラウザで http://localhost:8000/sites/sample/ を開きます。
 
+### 色を変えたら
+
+```sh
+node scripts/check-contrast.mjs          # 全サイト
+node scripts/check-contrast.mjs sample   # サイト名で絞り込み
+```
+
+文字と背景の組み合わせが WCAG 2.2 AA（文字 4.5:1、線や枠 3:1）を満たしているかを表示します。
+公開時（`build-pages.mjs`）にも自動で確認され、足りないと公開が止まります。
+
 ### 共通部品を変える前に
 
 ```sh
@@ -101,7 +124,7 @@ node scripts/shared-usage.mjs card-list  # 部品名で絞り込み
 
 公開URL：`https://kaz0210.github.io/web-kobo/`（サイト一覧）、各サイトは `https://kaz0210.github.io/web-kobo/sites/<サイト名>/`
 
-公開前に手元で確かめたいときは `node scripts/build-pages.mjs` を実行すると `_site/` ができます（JSON の書き間違いもここで見つかります）。
+公開前に手元で確かめたいときは `node scripts/build-pages.mjs` を実行すると `_site/` ができます（JSON の書き間違いと色のコントラスト不足もここで見つかります）。
 
 > 無料プランで公開できるのは、公開（public）リポジトリのときだけです。非公開にすると Pages は使えなくなります。
 

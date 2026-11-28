@@ -1,0 +1,6 @@
+[
+  { "icon": "info", "label": "について", "desc": "このサイトの紹介", "href": "about.html" },
+  { "icon": "clock", "label": "時間", "desc": "営業時間・受付時間など", "href": "about.html" },
+  { "icon": "map-pin", "label": "アクセス", "desc": "場所と行き方", "href": "about.html" },
+  { "icon": "mail", "label": "お問い合わせ", "desc": "連絡先", "href": "about.html" }
+]

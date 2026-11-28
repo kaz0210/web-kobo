@@ -1,0 +1,6 @@
+[
+  { "icon": "cup", "label": "メニュー", "desc": "ドリンクとフード", "href": "menu.html" },
+  { "icon": "clock", "label": "営業時間", "desc": "定休日・ラストオーダー", "href": "about.html#hours" },
+  { "icon": "map-pin", "label": "アクセス", "desc": "駅から徒歩5分", "href": "about.html#access" },
+  { "icon": "news", "label": "お知らせ", "desc": "季節のメニューなど", "href": "index.html#news" }
+]

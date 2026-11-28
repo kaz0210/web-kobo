@@ -2,8 +2,17 @@
  * このサイトだけのスタイル。
  * ① まず :root で共通トークン（shared/css/tokens.css）を上書きして雰囲気を決める
  * ② それでも足りない見た目だけ、下にクラスを追加する
+ *
+ * 色を変えたら `node scripts/check-contrast.mjs` で読みやすさ（AA）を確認する。
+ * 「その色にした理由」を一言で言えるようにする（docs/design-principles.md の④）。
  */
 :root {
-  /* 例：メインの色を変える */
-  /* --color-primary: #2f6fde; */
+  /* 例：メインの色を変える（白の上で 4.5:1 以上になる濃さにする） */
+  /* --color-primary: #1f5fcf; */
+
+  /* 例：見出しを明朝体にする */
+  /* --font-heading: var(--font-serif); */
+
+  /* 例：付箋のような目印の色（飾り専用） */
+  /* --color-mark-1: #ff5c9d; */
 }

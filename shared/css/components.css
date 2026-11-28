@@ -2,20 +2,47 @@
  * 共通部品の見た目。
  * JSで作る部品（site-header など）も、見た目はここにまとめる。
  * クラス名は「部品名__中の要素--状態」（BEM風）でそろえる。
+ *
+ * 共通のルール（docs/design-principles.md）
+ *   - 押せるものは var(--tap-min)（44px）以上
+ *   - 動きは var(--duration-fast) / var(--duration) だけを使う（動きを減らす設定で自動的に 0 になる）
  */
+
+/* ---- 本文へ移動（キーボード操作の人向け。フォーカスしたときだけ見える） ---- */
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
 
 /* ---- ボタン ---- */
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
   text-decoration: none;
   font-weight: 600;
+  transition: filter var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
 .button:hover {
   filter: brightness(1.08);
+}
+.button:active {
+  transform: translateY(1px);
 }
 .button--outline {
   background: transparent;
@@ -23,14 +50,46 @@
   box-shadow: inset 0 0 0 2px currentColor;
 }
 
-/* ---- ヒーロー（ページ冒頭の大きな見出し） ---- */
+/* ---- ヒーロー（ページ冒頭の見出し）：大きくしすぎず、要点まで1画面に入れる ---- */
 .hero {
-  padding-block: var(--space-6);
+  padding-block: var(--space-5);
   background: var(--color-surface);
 }
 .hero__lead {
   font-size: var(--text-lg);
   color: var(--color-text-muted);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* ---- 要点パネル（<dl class="key-facts">）：営業時間・場所など「いつも聞かれること」 ---- */
+.key-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: 1px;
+  margin: var(--space-4) 0 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.key-facts > div {
+  padding: var(--space-2) var(--space-3);
+  box-shadow: 0 0 0 1px var(--color-border); /* 1px のすき間を影で埋めて区切り線にする */
+}
+.key-facts dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.key-facts dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
 }
 
 /* ---- サイトヘッダー（<site-header>） ---- */
@@ -43,10 +102,13 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-3);
+  gap: 0 var(--space-4);
+  padding-block: var(--space-1);
 }
 .site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   font-weight: 700;
   font-size: var(--text-lg);
   color: var(--color-text);
@@ -55,18 +117,28 @@
 .site-header__nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: 0 var(--space-1);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .site-header__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding-inline: var(--space-2);
   color: var(--color-text);
   text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: border-color var(--duration-fast) var(--ease);
+}
+.site-header__nav a:hover {
+  border-bottom-color: var(--color-border);
 }
 .site-header__nav a[aria-current="page"] {
   color: var(--color-primary);
   font-weight: 700;
+  border-bottom-color: currentColor; /* 色だけでなく下線でも「今いるページ」を示す */
 }
 
 /* ---- サイトフッター（<site-footer>） ---- */
@@ -77,8 +149,114 @@
   font-size: var(--text-sm);
 }
 
+/* ---- お知らせ帯（<notice-bar>）：時間で変わる最重要情報を最上部に ---- */
+.notice-bar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.notice-bar__item {
+  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+}
+.notice-bar__item--info {
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+}
+.notice-bar__item--warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+.notice-bar__item--important {
+  background: var(--color-important-bg);
+  color: var(--color-important-text);
+}
+.notice-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--tap-min);
+  padding-block: var(--space-2);
+}
+.notice-bar__label {
+  /* 色だけに頼らず、文字のラベルでも重要度を伝える */
+  flex: none;
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.notice-bar__text {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+.notice-bar a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* ---- アイコン付きカードグリッド（<link-grid>）：よく使うメニューへの入口 ---- */
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: var(--tap-min);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+.link-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-2px);
+}
+.link-card__icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-primary);
+}
+.link-card__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+}
+.link-card__arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--duration-fast) var(--ease);
+}
+.link-card:hover .link-card__arrow {
+  transform: translateX(3px);
+}
+.link-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
 /* ---- カード（<card-list> が使う） ---- */
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -97,4 +275,61 @@
 }
 .card__body {
   margin: 0;
+}
+/* タイトルのリンクをカード全体に広げて、押せる面を大きくする */
+.card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card:has(.card__title a) {
+  transition: box-shadow var(--duration-fast) var(--ease);
+}
+.card:has(.card__title a):hover {
+  box-shadow: var(--shadow-raised);
+}
+
+/* ---- 付箋のような色の目印（.mark .mark--1〜3）。飾り専用で、上に文字は置かない ---- */
+.mark {
+  border-top: 6px solid var(--mark-color, var(--color-mark-1));
+}
+.mark--1 { --mark-color: var(--color-mark-1); }
+.mark--2 { --mark-color: var(--color-mark-2); }
+.mark--3 { --mark-color: var(--color-mark-3); }
+
+/* ---- タブ切り替え（<tab-panels>） ---- */
+.tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.tabs__tab {
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+}
+.tabs__tab:hover {
+  color: var(--color-text);
+}
+.tabs__tab[aria-selected="true"] {
+  color: var(--color-primary);
+  border-bottom-color: currentColor;
+}
+.tabs__panel:not([hidden]) {
+  animation: tabs-fade var(--duration) var(--ease);
+}
+@keyframes tabs-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
 }
