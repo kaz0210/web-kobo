@@ -1,8 +1,12 @@
 {
   "name": "みちくさ書店",
+  "nameSub": "Michikusa Books",
   "nav": [
-    { "label": "トップ", "href": "index.html" },
-    { "label": "取り置き・お問い合わせ", "href": "contact.html" }
+    { "label": "営業・アクセス", "href": "index.html#hours" },
+    { "label": "今週の1冊", "href": "index.html#pick" },
+    { "label": "今月のテーマ棚", "href": "index.html#shelves" },
+    { "label": "イベント", "href": "index.html#events" },
+    { "label": "取り置き・予約", "href": "index.html#reserve" }
   ],
   "footerNote": "みちくさ書店 ／ 桜並木駅 南口から徒歩4分 ／ 毎週水曜定休"
 }

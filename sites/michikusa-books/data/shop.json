@@ -5,6 +5,6 @@
   "url": "https://kaz0210.github.io/web-kobo/sites/michikusa-books/",
   "email": "hello@michikusa-books.example",
   "access": "桜並木駅 南口から徒歩4分",
-  "holdRule": "1週間・お支払いはご来店時",
-  "replyRule": "24時間受付・返信は翌営業日まで"
+  "lead": "桜並木駅のそば、青いひさしの下で店主ひとりが選書する小さな本屋です。仕事帰りの30分や休日の午後に、今の気分にそっと寄り添う1冊を探しにどうぞ。",
+  "routeMemo": "みちくさ書店：桜並木駅 南口から徒歩4分。駅前商店街をまっすぐ進み、2つ目の角の青いひさしが目印です。"
 }

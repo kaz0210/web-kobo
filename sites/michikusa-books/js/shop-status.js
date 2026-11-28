@@ -1,42 +1,26 @@
 /**
- * <shop-status hours="data/hours.json" shop="data/shop.json"> … ヒーローの「本日の営業状況」
+ * <shop-status hours="data/hours.json" shop="data/shop.json"> … ページ最上部の「本日の営業状況」の帯
  *
- * 今の時刻（日本時間）と data/hours.json から、次を表示する。
- *   - 本日：営業中／開店前／本日の営業は終了／定休日・臨時休業
- *   - 今週末（土・日）の営業時間、定休日、駅からの距離（data/shop.json）
- * 中に書いておいた HTML は、JavaScript が動かないときの表示として残る。
+ * 今の時刻（日本時間）と data/hours.json から、
+ *   ● 営業中 ／ 開店前 ／ 営業終了 ／ 定休日・臨時休業（色の点＋文字）
+ *   本日の営業時間（臨時変更があればその説明）、明日の営業時間
+ *   駅からの距離（data/shop.json）と「道順を見る」
+ * を1行の帯で出す。中に書いた HTML は JavaScript が動かないときの表示（通常営業時間）。
  * 1分ごとに計算し直す（開店・閉店の時刻や日付をまたいでも正しく変わる）。
  */
 import { loadJSON } from "../../../shared/js/lib/data.js";
 import { h } from "../../../shared/js/lib/dom.js";
-import { addDays, closedLabel, everyMinute, formatDate, nextOpenDay, scheduleFor, toMinutes, warnIfHolidaysExpired, weekday } from "./hours.js";
+import { addDays, everyMinute, formatDate, scheduleFor, toMinutes, warnIfHolidaysExpired } from "./hours.js";
 
-const hours = (s) => (s.closed ? `お休み（${s.reason}）` : `${s.open}〜${s.close}`);
+const hours = (s) => (s.closed ? `休業（${s.reason}）` : `${s.open}〜${s.close}`);
 
-/** 今日の状態 → { state: "open" | "before" | "after" | "closed", title, detail } */
-function todayStatus({ ymd, minutes }, data) {
-  const today = scheduleFor(ymd, data);
-  const next = nextOpenDay(ymd, data);
-  const nextText = next ? `次の営業は ${formatDate(next.ymd)} ${next.open}〜${next.close}` : "";
-
-  if (today.closed) return { state: "closed", title: `本日は${today.reason}です`, detail: nextText };
-  const note = today.note ? `（${today.note}）` : "";
-  if (minutes < toMinutes(today.open))
-    return { state: "before", title: `本日は ${today.open} 開店`, detail: `${today.open}〜${today.close}${note}` };
-  if (minutes < toMinutes(today.close))
-    return { state: "open", title: "ただいま営業中", detail: `本日 ${today.open}〜${today.close}${note}` };
-  return { state: "after", title: "本日の営業は終了しました", detail: [today.note, nextText].filter(Boolean).join(" ／ ") };
+/** 今日の状態 → { state: "open" | "before" | "after" | "closed", label } */
+function todayState({ minutes }, today) {
+  if (today.closed) return { state: "closed", label: today.reason === "定休日" ? "本日定休日" : "本日休業" };
+  if (minutes < toMinutes(today.open)) return { state: "before", label: "開店前" };
+  if (minutes < toMinutes(today.close)) return { state: "open", label: today.note ? "営業中（時間変更あり）" : "営業中" };
+  return { state: "after", label: "本日の営業は終了" };
 }
-
-/** 今週末（今日が土日なら今日を含む）の土・日 */
-function weekendDays(ymd) {
-  const dow = weekday(ymd);
-  if (dow === 0) return [ymd];
-  const sat = addDays(ymd, 6 - dow);
-  return [sat, addDays(sat, 1)];
-}
-
-const LABEL = { open: "営業中", before: "開店前", after: "営業終了", closed: "休業日" };
 
 class ShopStatus extends HTMLElement {
   async connectedCallback() {
@@ -56,34 +40,30 @@ class ShopStatus extends HTMLElement {
   }
 
   render(now, data, shop) {
-    const s = todayStatus(now, data);
-    const key = `${now.ymd}|${s.state}|${s.title}|${s.detail}`;
+    const today = scheduleFor(now.ymd, data);
+    const tomorrow = scheduleFor(addDays(now.ymd, 1), data);
+    const s = todayState(now, today);
+    const key = `${now.ymd}|${s.state}`;
     if (key === this.rendered) return; // 変化がないときは書き換えない（読み上げを邪魔しない）
     this.rendered = key;
-
-    const weekend = weekendDays(now.ymd)
-      .filter((d) => d !== now.ymd)
-      .map((d) => h("div", {}, h("dt", {}, `今週末 ${formatDate(d)}`), h("dd", {}, hours(scheduleFor(d, data)))));
 
     this.replaceChildren(
       h(
         "div",
-        { class: `mk-status mk-status--${s.state}`, role: "status" },
-        h("p", { class: "mk-status__date" }, `本日 ${formatDate(now.ymd)}`),
+        { class: `container mk-today mk-today--${s.state}` },
         h(
           "p",
-          { class: "mk-status__main" },
-          h("span", { class: "mk-status__badge" }, LABEL[s.state]),
-          h("span", { class: "mk-status__title" }, s.title),
+          { class: "mk-today__primary" },
+          h("span", { class: "mk-today__pill" }, h("span", { class: "mk-today__dot", "aria-hidden": "true" }), s.label),
+          h("span", { class: "mk-today__hours" }, `本日 ${formatDate(now.ymd)} ${hours(today)}`, today.note ? `（${today.note}）` : ""),
+          h("span", { class: "mk-today__next" }, `明日 ${formatDate(tomorrow.ymd)} ${hours(tomorrow)}`),
         ),
-        s.detail ? h("p", { class: "mk-status__detail" }, s.detail) : null,
-      ),
-      h(
-        "dl",
-        { class: "key-facts" },
-        weekend,
-        h("div", {}, h("dt", {}, "定休日"), h("dd", {}, closedLabel(data))),
-        h("div", {}, h("dt", {}, "場所"), h("dd", {}, shop.access)),
+        h(
+          "p",
+          { class: "mk-today__access" },
+          h("span", {}, `${shop.access}（青いひさしが目印）`),
+          h("a", { class: "mk-link", href: "#hours" }, "道順を見る"),
+        ),
       ),
     );
   }
