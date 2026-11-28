@@ -4,6 +4,7 @@
  * 中身は data/site.json の name と nav から作ります。
  *   { "name": "サイト名", "nav": [{ "label": "トップ", "href": "index.html" }] }
  * 今いるページのメニューには aria-current="page" が付きます。
+ * キーボード操作の人向けに「本文へ移動」リンクも作ります（ページの <main id="main"> へ飛ぶ）。
  * 見た目：shared/css/components.css の .site-header
  */
 import { loadSite, siteUrl } from "../lib/data.js";
@@ -29,7 +30,11 @@ class SiteHeader extends HTMLElement {
       );
     });
 
+    const skip = document.getElementById("main")
+      ? [h("a", { class: "skip-link", href: "#main" }, "本文へ移動")]
+      : [];
     this.replaceChildren(
+      ...skip,
       h(
         "header",
         { class: "site-header" },

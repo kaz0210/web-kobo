@@ -15,19 +15,45 @@
   <div class="page">
     <site-header></site-header>
 
-    <main>
+    <!--
+      並べる順番（docs/design-principles.md の①）
+        1. お知らせ帯 … 時間で変わる最重要情報（無い日は自動で消える）
+        2. ヒーロー＋要点 … 何のサイトか ＋ いつも聞かれること
+        3. よく使うメニュー … アイコン付きカード
+        4. 詳しい情報 … お知らせ一覧など
+    -->
+    <main id="main">
+      <!-- 1. 中身は data/notices.json を編集する -->
+      <notice-bar src="data/notices.json"></notice-bar>
+
+      <!-- 2. スマホの最初の画面に要点まで入るよう、ヒーローは大きくしすぎない -->
       <section class="hero">
         <div class="container">
           <h1>新しいサイト</h1>
           <p class="hero__lead">ここにサイトのキャッチコピーを書きます。</p>
-          <a class="button" href="about.html">くわしく見る</a>
+          <dl class="key-facts">
+            <div><dt>いつも聞かれること 1</dt><dd>答え</dd></div>
+            <div><dt>いつも聞かれること 2</dt><dd>答え</dd></div>
+            <div><dt>いつも聞かれること 3</dt><dd>答え</dd></div>
+          </dl>
+          <div class="hero__actions">
+            <a class="button" href="about.html">一番してほしい行動</a>
+          </div>
         </div>
       </section>
 
+      <!-- 3. 中身は data/shortcuts.json を編集する -->
       <section class="section">
         <div class="container">
+          <h2>よく見られている情報</h2>
+          <link-grid src="data/shortcuts.json"></link-grid>
+        </div>
+      </section>
+
+      <!-- 4. 中身は data/news.json を編集する。罫線で区切りたいときは variant="ruled" -->
+      <section class="section section--alt">
+        <div class="container">
           <h2>お知らせ</h2>
-          <!-- 中身は data/news.json を編集する -->
           <card-list src="data/news.json" limit="3"></card-list>
         </div>
       </section>

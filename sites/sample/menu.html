@@ -13,11 +13,24 @@
   <div class="page">
     <site-header></site-header>
 
-    <main class="section">
+    <main id="main" class="section surface--graph">
       <div class="container stack">
         <h1>メニュー</h1>
-        <!-- 品目は data/menu.json を編集する（同じ <card-list> 部品を使い回している） -->
-        <card-list src="data/menu.json"></card-list>
+        <!--
+          タブで種類を切り替える（JavaScriptが動かないときは両方が縦に並ぶ）。
+          品目は data/drinks.json と data/foods.json を編集する。
+          メニュー表らしく、カードの影ではなく罫線で区切る版（variant="ruled"）を使っている。
+        -->
+        <tab-panels label="メニューの種類">
+          <section data-tab="ドリンク">
+            <h2 class="visually-hidden">ドリンク</h2>
+            <card-list src="data/drinks.json" variant="ruled"></card-list>
+          </section>
+          <section data-tab="フード">
+            <h2 class="visually-hidden">フード</h2>
+            <card-list src="data/foods.json" variant="ruled"></card-list>
+          </section>
+        </tab-panels>
       </div>
     </main>
 
