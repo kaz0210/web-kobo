@@ -141,6 +141,47 @@
   border-bottom-color: currentColor; /* 色だけでなく下線でも「今いるページ」を示す */
 }
 
+.site-header__sub {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+/* メニューが多いサイトだけ：狭い画面では「メニュー」ボタンでたたむ */
+.site-header__toggle {
+  display: none;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 45rem) {
+  .site-header--collapsible .site-header__toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+  .site-header--collapsible .site-header__nav {
+    display: none;
+    flex-basis: 100%;
+  }
+  .site-header--collapsible .site-header__nav.is-open {
+    display: block;
+  }
+  .site-header--collapsible .site-header__nav ul {
+    flex-direction: column;
+    padding-bottom: var(--space-2);
+  }
+  .site-header--collapsible .site-header__nav a {
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
 /* ---- サイトフッター（<site-footer>） ---- */
 .site-footer {
   padding-block: var(--space-4);

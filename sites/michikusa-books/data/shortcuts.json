@@ -1,6 +1,0 @@
-[
-  { "icon": "book", "label": "今週の1冊", "desc": "店主のおすすめ", "href": "index.html#pick" },
-  { "icon": "list", "label": "今月のテーマ棚", "desc": "3つの棚を紹介", "href": "index.html#shelves" },
-  { "icon": "calendar", "label": "イベント", "desc": "読書会・トーク会", "href": "index.html#events" },
-  { "icon": "mail", "label": "取り置き・問い合わせ", "desc": "24時間受付", "href": "contact.html" }
-]

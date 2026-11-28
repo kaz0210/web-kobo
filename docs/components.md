@@ -7,7 +7,7 @@
 
 | 部品 | 書き方 | データの形 | 用途 |
 | --- | --- | --- | --- |
-| サイトヘッダー | `<site-header>` | `data/site.json` の `name` `nav` | サイト名・メニュー・「本文へ移動」リンク |
+| サイトヘッダー | `<site-header>` | `data/site.json` の `name` `nameSub?` `nav` | サイト名・メニュー・「本文へ移動」リンク。メニューが5つ以上なら狭い画面で「メニュー」ボタンにたたむ。`#` 付きのページ内リンクには「今いるページ」の印を付けない |
 | サイトフッター | `<site-footer>` | `data/site.json` の `name` `footerNote` | コピーライト |
 | お知らせ帯 | `<notice-bar src="data/notices.json">` | `[{ level, text, url?, linkText?, label?, until? }]` | 最上部の最重要情報。空なら消える |
 | アイコン付きカードグリッド | `<link-grid src="data/shortcuts.json">` | `[{ icon?, label, desc?, href }]` | よく使うメニューへの入口 |

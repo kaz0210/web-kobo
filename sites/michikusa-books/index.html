@@ -5,19 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="site-root" content="./">
   <title>みちくさ書店｜桜並木駅南口から徒歩4分の小さな本屋</title>
-  <meta name="description" content="店主ひとりの選書と、小さな読書イベントの本屋。本日の営業時間、今週の1冊、テーマ棚、イベント情報をお知らせします。">
+  <meta name="description" content="桜並木駅のそば、青いひさしの下で店主ひとりが選書する小さな本屋。本日の営業時間、今週の1冊、テーマ棚、読書会などのイベント、本の取り置きのご案内。">
   <link rel="canonical" href="https://kaz0210.github.io/web-kobo/sites/michikusa-books/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <!-- SNS で共有されたときの表示（OGP）。og:url と og:image は公開先の絶対URL -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="みちくさ書店">
-  <meta property="og:title" content="みちくさ書店｜桜並木駅南口から徒歩4分の小さな本屋">
-  <meta property="og:description" content="店主ひとりの選書と、小さな読書イベントの本屋。本日の営業時間、今週の1冊、テーマ棚、イベント情報をお知らせします。">
+  <meta property="og:title" content="みちくさ書店｜帰り道に、少しだけ遠回りを。">
+  <meta property="og:description" content="桜並木駅のそば、青いひさしの下で店主ひとりが選書する小さな本屋。今週の1冊、テーマ棚、小さな読書イベントのご案内。">
   <meta property="og:url" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/">
-  <meta property="og:image" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/images/ogp.png">
+  <meta property="og:image" content="https://kaz0210.github.io/web-kobo/sites/michikusa-books/images/ogp.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <!-- 検索エンジン向けの構造化データ（BookStore）は js/shop-info.js が data/ から作って入れる -->
+
+  <!--
+    書体（Google Fonts）
+      見出し：Shippori Mincho（明朝体。紙の本の雰囲気）
+      本文　：Noto Sans JP（ゴシック体。スマホで読みやすい）
+      手書き：Klee One（店主メモだけ。使う文字だけを読み込む &text= 指定。メモを変えたらここの文字も変える）
+    読み込めないときは、端末にある明朝体・ゴシック体で表示される。
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One&display=swap&text=%E5%BA%97%E4%B8%BB%E3%83%A1%E3%83%A2p.48%E3%80%8C%E6%B9%AF%E6%B0%97%E3%81%AE%E5%90%91%E3%81%93%E3%81%86%E5%81%B4%E3%80%8D%E3%81%8C%E3%81%A8%E3%81%8F%E3%81%AB%E5%A5%BD%E3%81%8D%E3%81%A7%E3%81%99%E3%80%82%E5%B8%B0%E3%82%8A%E9%9B%BB%E8%BB%8A%E7%B7%A8%E3%81%A0%E3%81%91%E8%AA%AD%E3%82%93%E3%80%81%E6%AE%8B%E3%81%AF%E5%AE%B6%E3%83%9E%E3%82%B0%E3%82%AB%E3%83%83%E3%83%97%E4%B8%80%E7%B7%92%E3%81%A9%E3%81%9E">
+
   <link rel="stylesheet" href="../../shared/css/shared.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
@@ -27,152 +40,236 @@
 
     <!--
       並べる順番（訪問者が知りたい順）
-        1. お知らせ帯 … 臨時の閉店・休業（data/notices.json）
-        2. ヒーロー … 本日の営業状況・今週末・駅からの距離（data/hours.json から自動計算）
-        3. よく見られている情報 … 各コーナーへの入口（data/shortcuts.json）
-        4. 今週の1冊・テーマ棚（data/books.json）
-        5. イベント（data/events.json）
-        6. 営業日と行き方（data/hours.json ＋ このHTML）
-        7. 取り置き・お問い合わせへの案内
+        最上部 … 臨時のお知らせ帯（data/notices.json）と、本日の営業状況の帯（data/hours.json から自動判定）
+        ヒーロー … ひとことのコピーと店内の写真
+        01 営業案内と道順 ／ 02 今週の1冊 ／ 03 今月のテーマ棚 ／ 04 イベント ／ 05 取り置き・予約
     -->
     <main id="main">
       <!-- time-zone：お知らせの期限（until）を日本時間で判定する -->
       <notice-bar src="data/notices.json" time-zone="Asia/Tokyo"></notice-bar>
 
-      <!-- 2. ヒーロー：来店前の「開いてる？どこ？」をこの中で解決する -->
-      <section class="hero mk-hero" aria-labelledby="hero-title">
-        <div class="container">
-          <h1 id="hero-title" class="mk-hero__title">みちくさ書店</h1>
-          <p class="hero__lead mk-hero__lead">仕事帰りに、週末に。寄り道したくなる小さな本屋です。</p>
+      <!-- 本日の営業状況。中身は JavaScript が動かないときの表示（通常の営業時間） -->
+      <section class="mk-today-bar" aria-label="本日の営業状況">
+        <shop-status hours="data/hours.json" shop="data/shop.json">
+          <div class="container mk-today">
+            <p class="mk-today__primary">
+              <span class="mk-today__pill">通常の営業時間</span>
+              <span class="mk-today__hours">平日 12:00〜21:00 ／ 土日祝 11:00〜20:00（毎週水曜定休）</span>
+            </p>
+            <p class="mk-today__access"><span>桜並木駅 南口から徒歩4分（青いひさしが目印）</span> <a class="mk-link" href="#hours">道順を見る</a></p>
+          </div>
+        </shop-status>
+      </section>
 
-          <!--
-            本日の営業状況。js/shop-status.js が data/hours.json から計算して中身を差し替える。
-            下に書いてあるのは JavaScript が動かないときの表示（通常の営業時間）。
-          -->
-          <shop-status hours="data/hours.json" shop="data/shop.json">
-            <dl class="key-facts">
-              <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
-              <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
-              <div><dt>定休日</dt><dd>毎週水曜</dd></div>
-              <div><dt>場所</dt><dd data-shop="access">桜並木駅 南口から徒歩4分</dd></div>
+      <!-- ヒーロー -->
+      <section class="mk-hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="mk-hero__top">
+            <div>
+              <p class="mk-kicker">Sakuranamiki Independent Bookshop</p>
+              <h1 id="hero-title" class="mk-hero__title">帰り道に、<br><span class="mk-ib">少しだけ</span><span class="mk-ib">遠回りを。</span></h1>
+            </div>
+            <div>
+              <p class="mk-hero__lead" data-shop="lead">桜並木駅のそば、青いひさしの下で店主ひとりが選書する小さな本屋です。仕事帰りの30分や休日の午後に、今の気分にそっと寄り添う1冊を探しにどうぞ。</p>
+              <p class="mk-actions">
+                <a class="button" href="#pick">今週の1冊を見る</a>
+                <a class="button button--outline" href="#reserve" data-reserve-type="hold">本の取り置きを頼む</a>
+              </p>
+            </div>
+          </div>
+          <figure class="mk-hero__figure">
+            <img src="images/shop-shelves.webp" alt="午後のやわらかな光が差し込む、木製の本棚と小さな椅子" width="1200" height="675" fetchpriority="high">
+            <figcaption>冬の午後、窓際の棚。小さな椅子に腰掛けて試し読みもどうぞ。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 01 営業案内と道順 -->
+      <section class="mk-section" id="hours" aria-labelledby="hours-title">
+        <div class="container">
+          <header class="mk-section__head">
+            <p class="mk-section__index">01 / Hours &amp; Access</p>
+            <h2 id="hours-title" class="mk-section__title">営業案内と、<wbr><span class="mk-ib">駅からの道順</span></h2>
+          </header>
+
+          <div class="mk-two-col">
+            <div>
+              <p class="mk-sub-label">営業スケジュール</p>
+              <!-- 本日・明日・通常・定休日と、これからの臨時変更（data/hours.json から作る）。中身は予備 -->
+              <hours-list src="data/hours.json">
+                <dl class="mk-rows">
+                  <div class="mk-rows__row"><dt class="mk-rows__key">通常営業時間</dt><dd class="mk-rows__val">平日 <strong>12:00〜21:00</strong><br>土日祝 <strong>11:00〜20:00</strong></dd></div>
+                  <div class="mk-rows__row"><dt class="mk-rows__key">定休日</dt><dd class="mk-rows__val">毎週水曜定休（祝日の場合も定休）</dd></div>
+                </dl>
+                <noscript><p class="mk-note">JavaScript が無効のため、臨時休業・時間変更は表示できません。ご来店前にメールでお確かめください。</p></noscript>
+              </hours-list>
+            </div>
+
+            <div>
+              <p class="mk-sub-label" data-shop="access">桜並木駅 南口から徒歩4分</p>
+              <ol class="mk-route">
+                <li><span class="mk-route__num">01</span><div><strong>桜並木駅「南口」を出る</strong><p>改札を出たら、駅前商店街の入口へ向かいます。</p></div></li>
+                <li><span class="mk-route__num">02</span><div><strong>駅前商店街をまっすぐ進む</strong><p>商店街の通りをそのまま直進します（歩いて3分ほど）。</p></div></li>
+                <li><span class="mk-route__num">03</span><div><strong>2つ目の角の、青いひさしの店</strong><p>深い青色のひさしが目印です。</p></div></li>
+              </ol>
+              <p class="mk-awning"><span class="mk-awning__swatch" aria-hidden="true"></span>目印はこの深い青色のひさしです。</p>
+              <p class="mk-tools">
+                <button type="button" class="mk-mini-button" data-copy="routeMemo">道順メモをコピー</button>
+                <a class="mk-link" href="#reserve" data-reserve-type="hold">来店前の取り置きはこちら</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 今週の1冊（このサイトの主役。縦書きの見出し・写真・手書きメモで、ここだけ格子をくずす） -->
+      <section class="mk-pick-section" id="pick" aria-labelledby="pick-title">
+        <div class="container mk-pick">
+          <div class="mk-pick__heading">
+            <p class="mk-pick__kicker">02 / Book of the Week</p>
+            <h2 id="pick-title" class="mk-pick__vertical">今週の1冊</h2>
+            <span class="mk-pick__rule" aria-hidden="true"></span>
+          </div>
+          <!-- 中身は data/books.json の pick -->
+          <book-pick src="data/books.json"><noscript><p>今週の1冊は『冬の夜にページをめくる』（佐伯 栞 著）です。詳しい紹介の表示には JavaScript が必要です。</p></noscript></book-pick>
+        </div>
+      </section>
+
+      <!-- 03 今月のテーマ棚（中身は data/books.json の shelves） -->
+      <section class="mk-section" id="shelves" aria-labelledby="shelves-title">
+        <div class="container">
+          <header class="mk-section__head">
+            <p class="mk-section__index">03 / Theme Shelves</p>
+            <h2 id="shelves-title" class="mk-section__title"><span class="mk-ib">今月の</span><span class="mk-ib">テーマ棚</span></h2>
+          </header>
+          <book-shelves src="data/books.json"><noscript><p class="mk-empty">今月のテーマ棚は「眠る前の15分」「手仕事と暮らし」「寄り道したい旅の本」の3つです。選書の一覧を見るには JavaScript を有効にしてください。</p></noscript></book-shelves>
+        </div>
+      </section>
+
+      <!-- 04 イベント（中身は data/events.json。終わったイベントは自動で消える） -->
+      <section class="mk-section" id="events" aria-labelledby="events-title">
+        <div class="container">
+          <header class="mk-section__head">
+            <p class="mk-section__index">04 / Events</p>
+            <h2 id="events-title" class="mk-section__title">週末・今月の<wbr><span class="mk-ib">小さなイベント</span></h2>
+          </header>
+          <event-list src="data/events.json"><noscript><p class="mk-empty">イベントの予定を見るには JavaScript を有効にするか、メールでお問い合わせください。</p></noscript></event-list>
+        </div>
+      </section>
+
+      <!-- 05 取り置き・予約 -->
+      <section class="mk-section" id="reserve" aria-labelledby="reserve-title">
+        <div class="container">
+          <header class="mk-section__head">
+            <p class="mk-section__index">05 / Reserve &amp; Contact</p>
+            <h2 id="reserve-title" class="mk-section__title">本の取り置き・<wbr><span class="mk-ib">イベント予約</span></h2>
+          </header>
+
+          <div class="mk-two-col mk-two-col--reserve">
+            <dl class="mk-rules">
+              <div>
+                <dt>本の取り置き</dt>
+                <dd>フォームまたはメールで書名をお知らせいただくと、<strong>1週間</strong>店頭でお取り置きします。お支払いはご来店時で大丈夫です。</dd>
+              </div>
+              <div>
+                <dt>メールでのご連絡</dt>
+                <dd>
+                  フォームのほか、メールでも取り置き・お問い合わせを承っています。
+                  <span class="mk-copy-row">
+                    <a class="mk-link" data-shop="email" href="mailto:hello@michikusa-books.example">hello@michikusa-books.example</a>
+                    <button type="button" class="mk-mini-button" data-copy="email">コピー</button>
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>受付時間とご返信</dt>
+                <dd>フォーム・メールは<strong>24時間受付</strong>。在庫・残席を確かめて、店主から<strong>翌営業日まで</strong>にご返信します。</dd>
+              </div>
             </dl>
-            <noscript><p class="mk-note">JavaScript が無効のため、通常の営業時間を表示しています。臨時休業・時間変更は表示できないので、ご来店前にメールでお確かめください。</p></noscript>
-          </shop-status>
 
-          <div class="hero__actions">
-            <a class="button" href="#access">駅からの道順</a>
-            <a class="button button--outline" href="#hours">この先の営業日</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. 中身は data/shortcuts.json を編集する -->
-      <section class="section" aria-labelledby="shortcuts-title">
-        <div class="container">
-          <h2 id="shortcuts-title" class="visually-hidden">よく見られている情報</h2>
-          <link-grid src="data/shortcuts.json"></link-grid>
-        </div>
-      </section>
-
-      <!-- 4. 今週の1冊（中身は data/books.json の pick） -->
-      <section class="section section--alt" id="pick" aria-labelledby="pick-title">
-        <div class="container">
-          <p class="mk-eyebrow">店主の選書</p>
-          <h2 id="pick-title">今週の1冊</h2>
-          <book-pick src="data/books.json"><noscript><p>今週の1冊の表示には JavaScript が必要です。店頭でもご紹介しています。</p></noscript></book-pick>
-        </div>
-      </section>
-
-      <!-- 4. テーマ棚（中身は data/books.json の shelves）。カードではなく罫線で区切って並べる -->
-      <section class="section" id="shelves" aria-labelledby="shelves-title">
-        <div class="container">
-          <p class="mk-eyebrow">今月のテーマ棚</p>
-          <h2 id="shelves-title">3つの棚から、寄り道を</h2>
-          <book-shelves src="data/books.json"></book-shelves>
-        </div>
-      </section>
-
-      <!-- 5. イベント（中身は data/events.json。終わったイベントは自動で消える） -->
-      <section class="section section--alt" id="events" aria-labelledby="events-title">
-        <div class="container">
-          <p class="mk-eyebrow">週末・今月のイベント</p>
-          <h2 id="events-title">小さな読書イベント</h2>
-          <event-list src="data/events.json"><noscript><p>イベント一覧の表示には JavaScript が必要です。お問い合わせフォームかメールでお尋ねください。</p></noscript></event-list>
-          <p class="mk-note">ご予約・お問い合わせは<a href="contact.html?type=event">専用フォーム</a>から（24時間受付・返信は翌営業日まで）。</p>
-        </div>
-      </section>
-
-      <!-- 6. 営業日と行き方 -->
-      <section class="section" id="hours" aria-labelledby="hours-title">
-        <div class="container mk-visit">
-          <div>
-            <h2 id="hours-title">営業日</h2>
-            <!-- この先7日間の営業時間（data/hours.json から自動で作る） -->
-            <!-- この先7日間と通常の営業時間（data/hours.json から作る）。中身は JavaScript が動かないときの予備 -->
-            <week-hours src="data/hours.json">
-              <dl class="mk-facts">
-                <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
-                <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
-                <div><dt>定休日</dt><dd>毎週水曜</dd></div>
-              </dl>
-            </week-hours>
-          </div>
-
-          <div id="access">
-            <h2>駅からの道順</h2>
-            <p class="mk-access-lead"><strong data-shop="access">桜並木駅 南口から徒歩4分</strong></p>
-            <ol class="mk-route">
-              <li>南口を出て、駅前商店街に入ります。</li>
-              <li>商店街をまっすぐ進みます。</li>
-              <li><strong>2つ目の角</strong>、<strong>青いひさし</strong>のお店がみちくさ書店です。</li>
-            </ol>
-            <!-- 道順の略図（オリジナルの図。内容は上の文章と同じ） -->
-            <figure class="mk-map">
-              <svg viewBox="0 0 320 180" role="img" aria-labelledby="map-title">
-                <title id="map-title">略図：南口から商店街を直進し、2つ目の角の青いひさしの店</title>
-                <rect class="mk-map__station" x="12" y="66" width="64" height="48" rx="4"/>
-                <text class="mk-map__label mk-map__label--invert" x="44" y="88" text-anchor="middle">桜並木駅</text>
-                <text class="mk-map__label mk-map__label--invert" x="44" y="105" text-anchor="middle">南口</text>
-                <path class="mk-map__street" d="M76 90 H300"/>
-                <path class="mk-map__cross" d="M160 30 V150 M240 30 V150"/>
-                <text class="mk-map__small" x="118" y="80" text-anchor="middle">商店街</text>
-                <text class="mk-map__small" x="160" y="170" text-anchor="middle">1つ目の角</text>
-                <text class="mk-map__small" x="240" y="170" text-anchor="middle">2つ目の角</text>
-                <path class="mk-map__route" d="M80 90 H232"/>
-                <rect class="mk-map__awning" x="246" y="52" width="56" height="10" rx="2"/>
-                <rect class="mk-map__shop" x="248" y="62" width="52" height="20"/>
-                <text class="mk-map__small mk-map__shopname" x="274" y="46" text-anchor="middle">みちくさ書店</text>
-              </svg>
-              <figcaption>青いひさしが目印です（図は略図です）。</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. 取り置き・お問い合わせ -->
-      <section class="section section--alt" aria-labelledby="hold-title">
-        <div class="container">
-          <h2 id="hold-title">本の取り置き・お問い合わせ</h2>
-          <dl class="mk-rules">
             <div>
-              <dt>本の取り置き</dt>
-              <dd>フォームまたはメールで書名をお知らせいただくと、<strong>1週間</strong>店頭でお取り置きします。お支払いはご来店時です。</dd>
+              <noscript><p class="mk-alert">JavaScript が無効のため、送信するとメールアプリが開かない場合があります。そのときは左のメールアドレスへ直接お送りください。</p></noscript>
+              <p id="form-alert" class="mk-alert" role="alert" tabindex="-1" hidden>送信できませんでした。通信状況を確かめてもう一度お試しいただくか、メールで直接お送りください。</p>
+
+              <!--
+                送信のしくみ（js/contact.js・data/contact.json）
+                  いまは静的サイトなので、送信ボタンでメールアプリが開き、入力内容が本文に入ります。
+                  フォームサービスを使うときは data/contact.json の formEndpoint にURLを書くだけで切り替わります。
+              -->
+              <form class="mk-form" action="mailto:hello@michikusa-books.example" method="post" enctype="text/plain">
+                <fieldset class="mk-form__types">
+                  <legend class="visually-hidden">ご用件</legend>
+                  <label><input type="radio" name="type" value="hold" checked><span>本の取り置き</span></label>
+                  <label><input type="radio" name="type" value="event"><span>イベント予約</span></label>
+                  <label><input type="radio" name="type" value="other"><span>その他</span></label>
+                </fieldset>
+
+                <div class="mk-form__field" data-for="hold">
+                  <label for="f-book">ご希望の書名・著者名 <span class="mk-form__req">必須</span></label>
+                  <input id="f-book" name="book" type="text" required aria-describedby="f-book-error" placeholder="例：『冬の夜にページをめくる』（佐伯 栞 著）">
+                  <p id="f-book-error" class="mk-form__error"></p>
+                </div>
+
+                <div class="mk-form__row" data-for="event" hidden>
+                  <div class="mk-form__field">
+                    <label for="f-event">参加希望のイベント <span class="mk-form__req">必須</span></label>
+                    <select id="f-event" name="event" required aria-describedby="f-event-error"></select>
+                    <p id="f-event-error" class="mk-form__error"></p>
+                  </div>
+                  <div class="mk-form__field">
+                    <label for="f-seats">人数</label>
+                    <select id="f-seats" name="seats"><option>1名</option><option>2名</option></select>
+                  </div>
+                </div>
+
+                <div class="mk-form__row">
+                  <div class="mk-form__field">
+                    <label for="f-name">お名前 <span class="mk-form__req">必須</span></label>
+                    <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error" placeholder="例：山田 菜摘">
+                    <p id="f-name-error" class="mk-form__error"></p>
+                  </div>
+                  <div class="mk-form__field">
+                    <label for="f-email">メールアドレス <span class="mk-form__req">必須</span></label>
+                    <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-error" placeholder="例：natsumi@example.com">
+                    <p id="f-email-error" class="mk-form__error"></p>
+                  </div>
+                </div>
+
+                <div class="mk-form__field">
+                  <label for="f-message"><span id="f-message-label">ご来店予定日・ひとこと（任意）</span> <span class="mk-form__req" id="f-message-req" hidden>必須</span></label>
+                  <textarea id="f-message" name="message" rows="4" aria-describedby="f-message-error" placeholder="例：日曜日の夕方ごろに伺います。"></textarea>
+                  <p id="f-message-error" class="mk-form__error"></p>
+                </div>
+
+                <!-- いたずら送信よけ（人には見えない欄。ここに入力があると送信サービス側で無視される） -->
+                <div class="mk-honeypot" aria-hidden="true">
+                  <label for="f-gotcha">この欄は空のままにしてください</label>
+                  <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <p class="mk-form__how">送信ボタンを押すと、メールアプリが開きます。内容を確認してそのまま送信してください。</p>
+                <p class="mk-form__privacy">いただいたお名前・メールアドレスは、お問い合わせへの返信と、取り置き・ご予約の連絡にだけ使います。</p>
+                <button class="button mk-form__submit" type="submit">取り置きを申し込む</button>
+              </form>
+
+              <!-- 送信できたときの表示（フォームサービスを使うときだけ出る） -->
+              <section id="form-receipt" class="mk-receipt" hidden>
+                <h3 tabindex="-1">お申し込みを受け付けました</h3>
+                <p class="mk-receipt__summary"></p>
+                <p class="mk-receipt__note">まだ取り置き・ご予約の確定ではありません。在庫・残席を確かめて、翌営業日までにお店からメールでご連絡します。</p>
+                <button type="button" class="button button--outline mk-receipt__again">続けて別の申し込みをする</button>
+              </section>
             </div>
-            <div>
-              <dt>イベント予約・その他</dt>
-              <dd>専用フォームから<strong>24時間受付</strong>。返信は翌営業日までにお送りします。</dd>
-            </div>
-          </dl>
-          <div class="hero__actions">
-            <a class="button" href="contact.html">フォームで問い合わせる</a>
           </div>
-          <p class="mk-note">メールの場合：<a data-shop="email" href="mailto:hello@michikusa-books.example">hello@michikusa-books.example</a></p>
         </div>
       </section>
     </main>
 
     <site-footer></site-footer>
   </div>
+
+  <!-- コピーボタンの結果を読み上げる場所（見た目は小さな通知） -->
+  <p id="copy-status" class="mk-toast" role="status" aria-live="polite"></p>
 
   <script type="module" src="../../shared/js/site.js"></script>
   <script type="module" src="js/main.js"></script>
