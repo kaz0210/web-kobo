@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- このページから見た、サイトのルート（サブフォルダのページなら "../"） -->
+  <meta name="site-root" content="./">
+  <title>サンプル喫茶 こもれび</title>
+  <meta name="description" content="駅前の小さな喫茶店（サンプルサイト）">
+  <!-- 共通CSS → サイト独自CSS の順に読む（あとに書いた方が勝つ） -->
+  <link rel="stylesheet" href="../../shared/css/shared.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="page">
+    <site-header></site-header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>サンプル喫茶 こもれび</h1>
+          <p class="hero__lead">木漏れ日の下で、ゆっくり一杯。</p>
+          <a class="button" href="menu.html">メニューを見る</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>お知らせ</h2>
+          <!-- 中身は data/news.json を編集する -->
+          <card-list src="data/news.json" limit="3"></card-list>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script type="module" src="../../shared/js/site.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

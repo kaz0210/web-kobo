@@ -1,0 +1,8 @@
+{
+  "name": "新しいサイト",
+  "nav": [
+    { "label": "トップ", "href": "index.html" },
+    { "label": "について", "href": "about.html" }
+  ],
+  "footerNote": ""
+}

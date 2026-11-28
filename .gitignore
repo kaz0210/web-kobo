@@ -1,0 +1,9 @@
+# ビルド結果（GitHub Actions が毎回作り直す）
+_site/
+
+# OS・エディタのゴミ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
