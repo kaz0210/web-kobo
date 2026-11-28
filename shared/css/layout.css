@@ -1,0 +1,40 @@
+/*
+ * レイアウト用のクラス（ページの骨組み）。
+ *   .container … 中央寄せ・最大幅
+ *   .section   … 上下に余白をとった区切り
+ *   .stack     … 子要素を縦に等間隔で並べる
+ *   .grid      … カードなどを自動で折り返して並べる
+ */
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section {
+  padding-block: var(--space-5);
+}
+.section--alt {
+  background: var(--color-surface);
+}
+
+.stack > * + * {
+  margin-top: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+}
+
+/* ページ全体：フッターを下に押し下げる */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page > main {
+  flex: 1;
+}

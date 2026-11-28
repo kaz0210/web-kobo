@@ -1,0 +1,9 @@
+{
+  "name": "サンプル喫茶 こもれび",
+  "nav": [
+    { "label": "トップ", "href": "index.html" },
+    { "label": "メニュー", "href": "menu.html" },
+    { "label": "お店について", "href": "about.html" }
+  ],
+  "footerNote": "これは動作確認用のサンプルサイトです。"
+}

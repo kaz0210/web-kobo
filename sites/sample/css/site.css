@@ -1,0 +1,10 @@
+/*
+ * サンプル喫茶 こもれび だけのスタイル。
+ * 共通トークンを上書きして、あたたかい色と明朝体の見出しにしている。
+ */
+:root {
+  --color-primary: #8a5a2b;
+  --color-accent: #d9a441;
+  --color-surface: #f8f3ec;
+  --font-heading: var(--font-serif);
+}

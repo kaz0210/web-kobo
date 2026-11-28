@@ -1,0 +1,12 @@
+{
+  "name": "web-kobo",
+  "private": true,
+  "description": "いろいろなWebサイトを作るための作業場（ビルド不要の静的サイト）",
+  "type": "module",
+  "scripts": {
+    "new": "node scripts/new-site.mjs",
+    "build": "node scripts/build-pages.mjs",
+    "usage": "node scripts/shared-usage.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,100 @@
+/*
+ * 共通部品の見た目。
+ * JSで作る部品（site-header など）も、見た目はここにまとめる。
+ * クラス名は「部品名__中の要素--状態」（BEM風）でそろえる。
+ */
+
+/* ---- ボタン ---- */
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  text-decoration: none;
+  font-weight: 600;
+}
+.button:hover {
+  filter: brightness(1.08);
+}
+.button--outline {
+  background: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* ---- ヒーロー（ページ冒頭の大きな見出し） ---- */
+.hero {
+  padding-block: var(--space-6);
+  background: var(--color-surface);
+}
+.hero__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+/* ---- サイトヘッダー（<site-header>） ---- */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+}
+.site-header__logo {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-header__nav a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-header__nav a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ---- サイトフッター（<site-footer>） ---- */
+.site-footer {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---- カード（<card-list> が使う） ---- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow);
+}
+.card__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.card__title {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+.card__body {
+  margin: 0;
+}

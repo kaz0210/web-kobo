@@ -1,0 +1,8 @@
+/*
+ * 共通CSSの入口。各ページはこの1ファイルだけ読み込めばよい。
+ * 順番に意味があります（値 → タグ → 骨組み → 部品）。
+ */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components.css");
