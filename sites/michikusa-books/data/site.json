@@ -1,0 +1,8 @@
+{
+  "name": "みちくさ書店",
+  "nav": [
+    { "label": "トップ", "href": "index.html" },
+    { "label": "取り置き・お問い合わせ", "href": "contact.html" }
+  ],
+  "footerNote": "みちくさ書店 ／ 桜並木駅 南口から徒歩4分 ／ 毎週水曜定休"
+}

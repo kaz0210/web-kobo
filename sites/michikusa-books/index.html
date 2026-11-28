@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-root" content="./">
+  <title>みちくさ書店｜桜並木駅南口から徒歩4分の小さな本屋</title>
+  <meta name="description" content="店主ひとりの選書と、小さな読書イベントの本屋。本日の営業時間、今週の1冊、テーマ棚、イベント情報をお知らせします。">
+  <link rel="stylesheet" href="../../shared/css/shared.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="page">
+    <site-header></site-header>
+
+    <!--
+      並べる順番（訪問者が知りたい順）
+        1. お知らせ帯 … 臨時の閉店・休業（data/notices.json）
+        2. ヒーロー … 本日の営業状況・今週末・駅からの距離（data/hours.json から自動計算）
+        3. よく見られている情報 … 各コーナーへの入口（data/shortcuts.json）
+        4. 今週の1冊・テーマ棚（data/books.json）
+        5. イベント（data/events.json）
+        6. 営業日と行き方（data/hours.json ＋ このHTML）
+        7. 取り置き・お問い合わせへの案内
+    -->
+    <main id="main">
+      <notice-bar src="data/notices.json"></notice-bar>
+
+      <!-- 2. ヒーロー：来店前の「開いてる？どこ？」をこの中で解決する -->
+      <section class="hero mk-hero" aria-labelledby="hero-title">
+        <div class="container">
+          <h1 id="hero-title" class="mk-hero__title">みちくさ書店</h1>
+          <p class="hero__lead mk-hero__lead">仕事帰りに、週末に。寄り道したくなる小さな本屋です。</p>
+
+          <!--
+            本日の営業状況。js/shop-status.js が data/hours.json から計算して中身を差し替える。
+            下に書いてあるのは JavaScript が動かないときの表示（通常の営業時間）。
+          -->
+          <shop-status src="data/hours.json">
+            <dl class="key-facts">
+              <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
+              <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
+              <div><dt>定休日</dt><dd>毎週水曜</dd></div>
+              <div><dt>場所</dt><dd>桜並木駅 南口から徒歩4分</dd></div>
+            </dl>
+          </shop-status>
+
+          <div class="hero__actions">
+            <a class="button" href="#access">駅からの道順</a>
+            <a class="button button--outline" href="#hours">この先の営業日</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 中身は data/shortcuts.json を編集する -->
+      <section class="section" aria-labelledby="shortcuts-title">
+        <div class="container">
+          <h2 id="shortcuts-title" class="visually-hidden">よく見られている情報</h2>
+          <link-grid src="data/shortcuts.json"></link-grid>
+        </div>
+      </section>
+
+      <!-- 4. 今週の1冊（中身は data/books.json の pick） -->
+      <section class="section section--alt" id="pick" aria-labelledby="pick-title">
+        <div class="container">
+          <p class="mk-eyebrow">店主の選書</p>
+          <h2 id="pick-title">今週の1冊</h2>
+          <book-pick src="data/books.json"></book-pick>
+        </div>
+      </section>
+
+      <!-- 4. テーマ棚（中身は data/books.json の shelves）。スマホでは横にめくって眺める -->
+      <section class="section" id="shelves" aria-labelledby="shelves-title">
+        <div class="container">
+          <p class="mk-eyebrow">今月のテーマ棚</p>
+          <h2 id="shelves-title">3つの棚から、寄り道を</h2>
+          <book-shelves src="data/books.json"></book-shelves>
+        </div>
+      </section>
+
+      <!-- 5. イベント（中身は data/events.json。終わったイベントは自動で消える） -->
+      <section class="section section--alt" id="events" aria-labelledby="events-title">
+        <div class="container">
+          <p class="mk-eyebrow">週末・今月のイベント</p>
+          <h2 id="events-title">小さな読書イベント</h2>
+          <event-list src="data/events.json"></event-list>
+          <p class="mk-note">ご予約・お問い合わせは<a href="contact.html?type=event">専用フォーム</a>から（24時間受付・返信は翌営業日まで）。</p>
+        </div>
+      </section>
+
+      <!-- 6. 営業日と行き方 -->
+      <section class="section" id="hours" aria-labelledby="hours-title">
+        <div class="container mk-visit">
+          <div>
+            <h2 id="hours-title">営業日</h2>
+            <!-- この先7日間の営業時間（data/hours.json から自動で作る） -->
+            <week-hours src="data/hours.json"></week-hours>
+            <dl class="key-facts">
+              <div><dt>平日</dt><dd>12:00〜21:00</dd></div>
+              <div><dt>土日祝</dt><dd>11:00〜20:00</dd></div>
+              <div><dt>定休日</dt><dd>毎週水曜</dd></div>
+            </dl>
+          </div>
+
+          <div id="access">
+            <h2>駅からの道順</h2>
+            <p class="mk-access-lead"><strong>桜並木駅 南口から徒歩4分</strong></p>
+            <ol class="mk-route">
+              <li>南口を出て、駅前商店街に入ります。</li>
+              <li>商店街をまっすぐ進みます。</li>
+              <li><strong>2つ目の角</strong>、<strong>青いひさし</strong>のお店がみちくさ書店です。</li>
+            </ol>
+            <!-- 道順の略図（オリジナルの図。内容は上の文章と同じ） -->
+            <figure class="mk-map">
+              <svg viewBox="0 0 320 180" role="img" aria-labelledby="map-title">
+                <title id="map-title">略図：南口から商店街を直進し、2つ目の角の青いひさしの店</title>
+                <rect class="mk-map__station" x="12" y="66" width="64" height="48" rx="4"/>
+                <text class="mk-map__label mk-map__label--invert" x="44" y="88" text-anchor="middle">桜並木駅</text>
+                <text class="mk-map__label mk-map__label--invert" x="44" y="105" text-anchor="middle">南口</text>
+                <path class="mk-map__street" d="M76 90 H300"/>
+                <path class="mk-map__cross" d="M160 30 V150 M240 30 V150"/>
+                <text class="mk-map__small" x="118" y="80" text-anchor="middle">商店街</text>
+                <text class="mk-map__small" x="160" y="170" text-anchor="middle">1つ目の角</text>
+                <text class="mk-map__small" x="240" y="170" text-anchor="middle">2つ目の角</text>
+                <path class="mk-map__route" d="M80 90 H232"/>
+                <rect class="mk-map__awning" x="246" y="52" width="56" height="10" rx="2"/>
+                <rect class="mk-map__shop" x="248" y="62" width="52" height="20"/>
+                <text class="mk-map__small mk-map__shopname" x="274" y="46" text-anchor="middle">みちくさ書店</text>
+              </svg>
+              <figcaption>青いひさしが目印です（図は略図です）。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 取り置き・お問い合わせ -->
+      <section class="section section--alt" aria-labelledby="hold-title">
+        <div class="container">
+          <h2 id="hold-title">本の取り置き・お問い合わせ</h2>
+          <div class="grid">
+            <article class="card mark mark--1">
+              <h3 class="card__title">本の取り置き</h3>
+              <p class="card__body">フォームまたはメールで書名をお知らせいただくと、<strong>1週間</strong>店頭でお取り置きします。お支払いはご来店時です。</p>
+            </article>
+            <article class="card mark mark--2">
+              <h3 class="card__title">イベント予約・その他</h3>
+              <p class="card__body">専用フォームから<strong>24時間受付</strong>。返信は翌営業日までにお送りします。</p>
+            </article>
+          </div>
+          <div class="hero__actions">
+            <a class="button" href="contact.html">フォームで問い合わせる</a>
+            <a class="button button--outline" href="mailto:hello@michikusa-books.example">メールで送る</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <script type="module" src="../../shared/js/site.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
