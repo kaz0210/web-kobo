@@ -1,0 +1,12 @@
+{
+  "name": "キングバーガー",
+  "nameSub": "King Burger",
+  "nav": [
+    { "label": "メニュー", "href": "index.html#menu" },
+    { "label": "今月の限定", "href": "index.html#special" },
+    { "label": "営業・アクセス", "href": "index.html#access" },
+    { "label": "よくある質問", "href": "index.html#faq" },
+    { "label": "テイクアウト予約", "href": "index.html#order" }
+  ],
+  "footerNote": "キングバーガー（架空のお店です） ／ 王冠通り駅 東口から徒歩3分 ／ 毎週火曜定休"
+}

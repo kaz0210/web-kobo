@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="site-root" content="./">
+  <title>キングバーガー｜王冠通り駅から徒歩3分の手づくりハンバーガー（架空のお店）</title>
+  <meta name="description" content="注文を受けてから焼く、手づくりパティのハンバーガー店（架空）。本日の営業時間、メニューと価格、今月の限定バーガー、テイクアウト予約、アクセスのご案内。">
+  <link rel="canonical" href="https://kaz0210.github.io/web-kobo/sites/king-burger/">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- SNS で共有されたときの表示（OGP）。og:url と og:image は公開先の絶対URL -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="キングバーガー">
+  <meta property="og:title" content="キングバーガー｜今日のごほうびは、両手でつかむ。">
+  <meta property="og:description" content="注文を受けてから焼く、手づくりパティのハンバーガー店（架空）。メニュー、今月の限定、テイクアウト予約のご案内。">
+  <meta property="og:url" content="https://kaz0210.github.io/web-kobo/sites/king-burger/">
+  <meta property="og:image" content="https://kaz0210.github.io/web-kobo/sites/king-burger/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 検索エンジン向けの構造化データ（Restaurant）は js/shop-info.js が data/ から作って入れる -->
+
+  <!--
+    書体（Google Fonts）
+      見出し：Dela Gothic One（太くて丸みのあるゴシック。鉄板で焼いた肉のような力強さ）
+      本文　：Noto Sans JP（スマホで読みやすい）
+    読み込めないときは、端末にあるゴシック体で表示される。
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+
+  <link rel="stylesheet" href="../../shared/css/shared.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="page">
+    <site-header></site-header>
+
+    <!--
+      並べる順番（訪問者が知りたい順）
+        最上部 … 臨時のお知らせ帯（data/notices.json）と、本日の営業状況の帯（data/hours.json から自動判定）
+        ヒーロー … ひとことのコピー・イラスト・要点（営業時間／駅から／テイクアウト）
+        01 メニュー ／ 02 今月の限定 ／ 03 営業案内とアクセス ／ 04 よくある質問 ／ 05 テイクアウト予約
+    -->
+    <main id="main">
+      <!-- time-zone：お知らせの期限（until）を日本時間で判定する -->
+      <notice-bar src="data/notices.json" time-zone="Asia/Tokyo"></notice-bar>
+
+      <!-- 本日の営業状況。中身は JavaScript が動かないときの表示（通常の営業時間） -->
+      <section class="kb-today-bar" aria-label="本日の営業状況">
+        <shop-status hours="data/hours.json" shop="data/shop.json">
+          <div class="container kb-today">
+            <p class="kb-today__primary">
+              <span class="kb-today__pill">通常の営業時間</span>
+              <span class="kb-today__hours">平日 11:00〜22:00 ／ 土日祝 10:30〜22:00（L.O. 21:30・毎週火曜定休）</span>
+            </p>
+            <p class="kb-today__access"><span>王冠通り駅 東口から徒歩3分</span> <a class="kb-link" href="#order">テイクアウト予約</a></p>
+          </div>
+        </shop-status>
+      </section>
+
+      <!-- ヒーロー -->
+      <section class="kb-hero" aria-labelledby="hero-title">
+        <div class="container kb-hero__grid">
+          <div class="kb-hero__text">
+            <p class="kb-kicker">Crown Street Burger Stand</p>
+            <h1 id="hero-title" class="kb-hero__title"><span class="kb-ib">今日のごほうびは、</span><span class="kb-ib">両手でつかむ。</span></h1>
+            <p class="kb-hero__lead" data-shop="lead">注文を受けてから、粗挽きのパティを鉄板で焼き上げます。ふわっと香るバンズ、溶けたチーズ、こぼれそうな肉汁。今日のごほうびに、両手でどうぞ。</p>
+            <p class="kb-actions">
+              <a class="button" href="#menu">メニューを見る</a>
+              <a class="button button--outline" href="#order">テイクアウトを予約</a>
+            </p>
+          </div>
+          <figure class="kb-hero__figure">
+            <img src="images/burger-classic.svg" alt="" width="640" height="560" fetchpriority="high">
+            <figcaption>いちばん人気の「キング・クラシック」<span class="kb-hero__price">¥1,080</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- いつも聞かれること（要点） -->
+        <div class="container">
+          <dl class="kb-facts">
+            <div><dt>営業時間</dt><dd>11:00〜22:00<span>土日祝は10:30から。L.O. 21:30</span></dd></div>
+            <div><dt>アクセス</dt><dd data-shop="access">王冠通り駅 東口から徒歩3分</dd></div>
+            <div><dt>テイクアウト</dt><dd>予約で待たずに受け取り<span>受け取りの20分前までに予約</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 01 メニュー（中身は data/menu.json） -->
+      <section class="kb-section" id="menu" aria-labelledby="menu-title">
+        <div class="container">
+          <header class="kb-section__head">
+            <p class="kb-section__index">01 / Menu</p>
+            <h2 id="menu-title" class="kb-section__title">メニュー</h2>
+            <p class="kb-section__lead">パティは毎朝お店で挽いた国産牛100%。焼き加減はミディアムウェルでお出しします。</p>
+          </header>
+          <menu-board src="data/menu.json">
+            <noscript>
+              <p class="kb-note">メニュー表の表示には JavaScript が必要です。おもな商品：キング・クラシック ¥1,080 ／ ダブルチーズ・クラウン ¥1,580 ／ 照り焼きたまご ¥1,180 ／ 皮つきポテト ¥380（すべて税込）。</p>
+            </noscript>
+          </menu-board>
+        </div>
+      </section>
+
+      <!-- 02 今月の限定（このサイトの主役。ここだけ色の面にして格子をくずす。中身は data/menu.json の special） -->
+      <section class="kb-special-section" id="special" aria-labelledby="special-title">
+        <div class="container kb-special">
+          <div class="kb-special__head">
+            <p class="kb-section__index kb-special__index">02 / Monthly Special</p>
+            <h2 id="special-title" class="kb-special__title">今月の<br>限定</h2>
+          </div>
+          <figure class="kb-special__figure">
+            <img src="images/burger-special.svg" alt="" width="640" height="600" loading="lazy">
+          </figure>
+          <menu-special class="kb-special__body-wrap" src="data/menu.json">
+            <noscript><p>今月の限定は「メープルベーコン・キング」¥1,480（税込）です。</p></noscript>
+          </menu-special>
+        </div>
+      </section>
+
+      <!-- 03 営業案内とアクセス -->
+      <section class="kb-section" id="access" aria-labelledby="access-title">
+        <div class="container">
+          <header class="kb-section__head">
+            <p class="kb-section__index">03 / Hours &amp; Access</p>
+            <h2 id="access-title" class="kb-section__title">営業案内と<wbr><span class="kb-ib">アクセス</span></h2>
+          </header>
+
+          <div class="kb-two-col">
+            <div>
+              <p class="kb-sub-label">営業スケジュール</p>
+              <!-- 本日・明日・通常・定休日と、これからの臨時変更（data/hours.json から作る）。中身は予備 -->
+              <hours-list src="data/hours.json">
+                <dl class="kb-rows">
+                  <div class="kb-rows__row"><dt class="kb-rows__key">平日</dt><dd class="kb-rows__val"><strong>11:00〜22:00</strong>（L.O. 21:30）</dd></div>
+                  <div class="kb-rows__row"><dt class="kb-rows__key">土日祝</dt><dd class="kb-rows__val"><strong>10:30〜22:00</strong>（L.O. 21:30）</dd></div>
+                  <div class="kb-rows__row"><dt class="kb-rows__key">定休日</dt><dd class="kb-rows__val">毎週火曜（祝日の場合も定休）</dd></div>
+                </dl>
+                <noscript><p class="kb-note">JavaScript が無効のため、臨時休業・時間変更は表示できません。</p></noscript>
+              </hours-list>
+            </div>
+
+            <div>
+              <p class="kb-sub-label" data-shop="access">王冠通り駅 東口から徒歩3分</p>
+              <ol class="kb-route">
+                <li><span class="kb-route__num">1</span><div><strong>王冠通り駅「東口」を出る</strong><p>改札を出たら、駅前ロータリーを右へ進みます。</p></div></li>
+                <li><span class="kb-route__num">2</span><div><strong>王冠通り商店街に入る</strong><p>アーチをくぐって、そのまままっすぐ（歩いて2分ほど）。</p></div></li>
+                <li><span class="kb-route__num">3</span><div><strong>左手の、黄色い王冠の看板</strong><p>鉄板の音と香りがしてきたら、そこです。</p></div></li>
+              </ol>
+              <dl class="kb-rows kb-rows--compact">
+                <div class="kb-rows__row"><dt class="kb-rows__key">住所</dt><dd class="kb-rows__val" data-shop="address">〇〇県△△市王冠通り1-2-3（ダミーの住所）</dd></div>
+                <div class="kb-rows__row"><dt class="kb-rows__key">電話</dt><dd class="kb-rows__val"><a class="kb-link" data-shop="phone" href="tel:00000000000">000-0000-0000</a><span class="kb-rows__sub" data-shop="phoneNote">ダミーの番号です（架空のお店のため、つながりません）</span></dd></div>
+                <div class="kb-rows__row"><dt class="kb-rows__key">席数</dt><dd class="kb-rows__val" data-shop="seats">カウンター8席・テーブル16席</dd></div>
+                <div class="kb-rows__row"><dt class="kb-rows__key">お支払い</dt><dd class="kb-rows__val" data-shop="payment">現金・クレジットカード・交通系IC・QRコード決済</dd></div>
+              </dl>
+              <p class="kb-tools">
+                <button type="button" class="kb-mini-button" data-copy="routeMemo">道順メモをコピー</button>
+                <button type="button" class="kb-mini-button" data-copy="address">住所をコピー</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 よくある質問（中身は data/faq.json） -->
+      <section class="kb-section" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <header class="kb-section__head">
+            <p class="kb-section__index">04 / FAQ</p>
+            <h2 id="faq-title" class="kb-section__title">よくある質問</h2>
+          </header>
+          <faq-list src="data/faq.json"><noscript><p class="kb-note">よくある質問の表示には JavaScript が必要です。</p></noscript></faq-list>
+        </div>
+      </section>
+
+      <!-- 05 テイクアウト予約 -->
+      <section class="kb-section kb-section--order" id="order" aria-labelledby="order-title">
+        <div class="container">
+          <header class="kb-section__head">
+            <p class="kb-section__index">05 / Takeout</p>
+            <h2 id="order-title" class="kb-section__title">テイクアウト予約</h2>
+            <p class="kb-section__lead">選んだ時間に焼きたてをご用意します。お支払いは受け取りのときです。</p>
+          </header>
+
+          <noscript><p class="kb-alert">JavaScript が無効のため、予約フォームが使えません。店頭でご注文ください。</p></noscript>
+          <p id="form-alert" class="kb-alert" role="alert" tabindex="-1" hidden>送信できませんでした。通信状況を確かめてもう一度お試しください。</p>
+
+          <!--
+            送信のしくみ（js/order.js・data/contact.json）
+              いまは静的サイトなので、送信ボタンでメールアプリが開き、注文内容が本文に入ります。
+              フォームサービスを使うときは data/contact.json の formEndpoint にURLを書くだけで切り替わります。
+          -->
+          <form class="kb-form" action="mailto:order@king-burger.example" method="post" enctype="text/plain">
+            <div class="kb-form__grid">
+              <div class="kb-form__items">
+                <p class="kb-sub-label" id="order-items-label">1. 商品を選ぶ</p>
+                <div id="order-items" class="kb-order-items" role="group" aria-labelledby="order-items-label" aria-describedby="order-items-error"></div>
+                <p id="order-items-error" class="kb-form__error"></p>
+              </div>
+
+              <div class="kb-form__side">
+                <div class="kb-order-summary">
+                  <p class="kb-sub-label">ご注文の内容</p>
+                  <ul id="order-summary" class="kb-order-summary__list"></ul>
+                  <p id="order-total" class="kb-order-summary__total" aria-live="polite"></p>
+                </div>
+
+                <p class="kb-sub-label">2. 受け取りの日時</p>
+                <div class="kb-form__row">
+                  <div class="kb-form__field">
+                    <label for="f-date">日付 <span class="kb-form__req">必須</span></label>
+                    <select id="f-date" name="date" required aria-describedby="f-date-error"></select>
+                    <p id="f-date-error" class="kb-form__error"></p>
+                  </div>
+                  <div class="kb-form__field">
+                    <label for="f-time">時間 <span class="kb-form__req">必須</span></label>
+                    <select id="f-time" name="time" required aria-describedby="f-time-error"></select>
+                    <p id="f-time-error" class="kb-form__error"></p>
+                  </div>
+                </div>
+
+                <p class="kb-sub-label">3. お客さまの情報</p>
+                <div class="kb-form__field">
+                  <label for="f-name">お名前 <span class="kb-form__req">必須</span></label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error" placeholder="例：王 たろう">
+                  <p id="f-name-error" class="kb-form__error"></p>
+                </div>
+                <div class="kb-form__field">
+                  <label for="f-tel">電話番号 <span class="kb-form__req">必須</span></label>
+                  <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9０-９\-－ ]{10,14}" aria-describedby="f-tel-hint f-tel-error" placeholder="例：090-1234-5678">
+                  <p id="f-tel-hint" class="kb-form__hint">お店から確認のお電話をします。</p>
+                  <p id="f-tel-error" class="kb-form__error"></p>
+                </div>
+                <div class="kb-form__field">
+                  <label for="f-message">ご要望（任意）</label>
+                  <textarea id="f-message" name="message" rows="3" placeholder="例：玉ねぎ抜きでお願いします。"></textarea>
+                </div>
+
+                <!-- いたずら送信よけ（人には見えない欄。ここに入力があると送信サービス側で無視される） -->
+                <div class="kb-honeypot" aria-hidden="true">
+                  <label for="f-gotcha">この欄は空のままにしてください</label>
+                  <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <p class="kb-form__how">送信ボタンを押すと、メールアプリが開きます。内容を確認してそのまま送信してください。</p>
+                <p class="kb-form__privacy">お名前と電話番号は、このご予約の確認と受け渡しにだけ使います。</p>
+                <button class="button kb-form__submit" type="submit">この内容で予約を送る</button>
+                <p class="kb-form__note">送っただけでは予約は確定しません。お店から確認のお電話をして確定します。</p>
+              </div>
+            </div>
+          </form>
+
+          <!-- 送信できたときの表示（フォームサービスを使うときだけ出る） -->
+          <section id="form-receipt" class="kb-receipt" hidden>
+            <h3 tabindex="-1">ご予約のリクエストを受け付けました</h3>
+            <p class="kb-receipt__summary"></p>
+            <p class="kb-receipt__note">まだ予約の確定ではありません。お店から確認のお電話をして確定します。</p>
+            <button type="button" class="button button--outline kb-receipt__again">別の予約をする</button>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <site-footer></site-footer>
+  </div>
+
+  <!-- 予約に入れた商品があるとき、画面下に出る小さなボタン（予約欄が見えているあいだは隠れる） -->
+  <a id="order-float" class="kb-float" href="#order" hidden><span class="kb-float__text">予約内容</span><span aria-hidden="true">→</span></a>
+
+  <!-- コピー・予約に入れたときの結果を読み上げる場所（見た目は小さな通知） -->
+  <p id="toast" class="kb-toast" role="status" aria-live="polite"></p>
+
+  <script type="module" src="../../shared/js/site.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
