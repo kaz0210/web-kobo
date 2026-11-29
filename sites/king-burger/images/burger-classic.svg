@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="t">
+  <title id="t">キング・クラシックのイラスト：ごまのバンズ、レタス、トマト、チーズ、厚いパティを重ねたハンバーガー</title>
+  <g stroke="#1e1a17" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 影 -->
+    <ellipse cx="320" cy="500" rx="230" ry="26" fill="#1e1a17" opacity=".12" stroke="none"/>
+    <!-- 下のバンズ -->
+    <path d="M110 420h420c0 40-30 70-70 70H180c-40 0-70-30-70-70z" fill="#d98f3d"/>
+    <!-- パティ -->
+    <path d="M96 372c0-24 20-40 44-40h360c24 0 44 16 44 40v8c0 24-20 40-44 40H140c-24 0-44-16-44-40z" fill="#6b3a22"/>
+    <path d="M150 360h40M236 368h30M320 358h44M410 366h36" stroke="#3f2214" stroke-width="6"/>
+    <!-- チーズ（とろける） -->
+    <path d="M100 318h440l-30 22-20 44-26-40-60 10-34 52-30-54-80 6-40 34-26-42-60-4z" fill="#f2b632"/>
+    <!-- トマト -->
+    <path d="M118 304c0-14 12-24 26-24h352c14 0 26 10 26 24 0 14-12 24-26 24H144c-14 0-26-10-26-24z" fill="#d6473a"/>
+    <!-- レタス -->
+    <path d="M96 250H544c10 10 8 24-2 32-14 10-28-8-44 4s-30-8-46 4-30-8-46 4-30-8-46 4-30-8-46 4-30-8-46 4-30-8-46 4-30-8-46 4c-14 8-28 0-34-12-6-10-4-22 4-30z" fill="#7cb342"/>
+    <!-- 上のバンズ -->
+    <path d="M100 262c0-110 100-182 220-182s220 72 220 182z" fill="#e8a24a"/>
+    <path d="M150 210c10-50 60-92 120-102" fill="none" stroke="#fff3d6" stroke-width="10" opacity=".7"/>
+  </g>
+  <!-- ごま -->
+  <g fill="#fff6df" stroke="#1e1a17" stroke-width="3">
+    <ellipse cx="250" cy="150" rx="11" ry="6" transform="rotate(-20 250 150)"/>
+    <ellipse cx="330" cy="125" rx="11" ry="6" transform="rotate(10 330 125)"/>
+    <ellipse cx="400" cy="160" rx="11" ry="6" transform="rotate(30 400 160)"/>
+    <ellipse cx="300" cy="195" rx="11" ry="6" transform="rotate(-5 300 195)"/>
+    <ellipse cx="200" cy="205" rx="11" ry="6" transform="rotate(-35 200 205)"/>
+    <ellipse cx="450" cy="215" rx="11" ry="6" transform="rotate(40 450 215)"/>
+    <ellipse cx="370" cy="215" rx="11" ry="6" transform="rotate(15 370 215)"/>
+  </g>
+  <!-- 王冠のピック -->
+  <g stroke="#1e1a17" stroke-width="6" stroke-linejoin="round">
+    <path d="M320 84V28" fill="none"/>
+    <path d="M286 30l-6-26 22 14 18-18 18 18 22-14-6 26z" fill="#4a2464"/>
+  </g>
+</svg>

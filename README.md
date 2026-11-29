@@ -29,11 +29,13 @@ web-kobo/
 │     │  ├─ notice-bar.js  … <notice-bar> 最上部のお知らせ帯
 │     │  ├─ link-grid.js   … <link-grid>  アイコン付きカードグリッド
 │     │  └─ tab-panels.js  … <tab-panels> タブ切り替え
-│     └─ lib/              … 部品が使う小さな道具（データ読み込み・アイコンなど）
+│     └─ lib/              … 部品が使う小さな道具（データ読み込み・アイコン・営業時間の計算など）
 ├─ templates/
 │  └─ basic/               … 新しいサイトのひな形
 ├─ sites/
-│  └─ sample/              … 動作確認用のサンプルサイト
+│  ├─ sample/              … 動作確認用のサンプルサイト
+│  ├─ michikusa-books/     … みちくさ書店（本屋）
+│  └─ king-burger/         … キングバーガー（ハンバーガー店・架空）
 ├─ scripts/
 │  ├─ new-site.mjs         … テンプレートから新しいサイトを作る
 │  ├─ shared-usage.mjs     … 共通部品がどのサイトで使われているか調べる

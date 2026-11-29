@@ -35,3 +35,14 @@
 `clock` `calendar` `map-pin` `info` `alert` `list` `book` `phone` `ticket` `person` `mail` `cup` `news` `question` `arrow`
 
 アイコンは飾りとして扱い（読み上げない）、意味は必ず隣の文字で伝えます。増やすときは `icons.js` の `ICONS` に1行足します。
+
+## 営業時間の計算（`shared/js/lib/hours.js`）
+
+お店のサイトで使い回す、計算だけの道具です（画面には何も出しません）。各サイトの `data/hours.json`（通常の時間・ラストオーダー・定休日・祝日・臨時変更）から、
+
+- `scheduleFor(日付, data)` … その日の営業時間か休みか
+- `stateAt(分, その日の予定)` … 開店前 / 営業中 / ラストオーダー後 / 営業終了 / 休み
+- `nextOpenDay` `upcomingExceptions` `formatDate` `everyMinute` など
+
+を計算します。お店の地域の時間（既定は日本時間）で判定し、URL に `?now=2026-12-03T16:30` を付けるとその日時として確かめられます。
+使っているサイト：`king-burger`（`michikusa-books` は同じ考え方の計算を自分のフォルダに持っています）。

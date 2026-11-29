@@ -1,0 +1,48 @@
+{
+  "_説明": "メニューのデータ。メニュー表・今月の限定・テイクアウト予約の商品リストは、すべてここから作られます。値段は税込（円）。tags は \"spicy\"（辛い）/ \"veggie\"（肉なし）/ \"new\"（新作）/ \"kids\"（小さめ）。allergens は主なアレルギー物質。セット（setPrice）はバーガーと一緒に頼むときの追加料金です。",
+  "setPrice": 380,
+  "setNote": "どのバーガーも ＋{setPrice} でポテト（S）とドリンク（S）のセットにできます。",
+  "special": {
+    "id": "maple-bacon",
+    "period": "2026年12月1日〜12月30日",
+    "kicker": "今月の王様バーガー",
+    "headline": "甘くて、香ばしくて、ちょっとずるい。",
+    "body": "厚切りベーコンをメープルでじっくり焼き付け、スモークしたチェダーと合わせました。仕上げに黒こしょうをひと振り。甘さとしょっぱさが交互にやってくる、冬だけの1個です。",
+    "points": ["厚切りベーコン 2枚", "スモークチェダー", "メープルグレーズ", "粗挽き黒こしょう"]
+  },
+  "categories": [
+    {
+      "id": "burgers",
+      "label": "バーガー",
+      "items": [
+        { "id": "maple-bacon", "name": "メープルベーコン・キング", "desc": "今月の限定。メープルで焼いた厚切りベーコンとスモークチェダー。", "price": 1480, "tags": ["new"], "allergens": ["小麦", "卵", "乳"], "set": true },
+        { "id": "king-classic", "name": "キング・クラシック", "desc": "粗挽きパティ150g、トマト、レタス、玉ねぎ、自家製ソース。迷ったらこれ。", "price": 1080, "tags": [], "allergens": ["小麦", "卵", "乳"], "set": true },
+        { "id": "double-cheese", "name": "ダブルチーズ・クラウン", "desc": "パティ2枚にチェダーを2枚。肉とチーズをいちばん味わえる1個。", "price": 1580, "tags": [], "allergens": ["小麦", "卵", "乳"], "set": true },
+        { "id": "teriyaki-egg", "name": "照り焼きたまご", "desc": "甘辛い照り焼きソースと、半熟の目玉焼き。", "price": 1180, "tags": [], "allergens": ["小麦", "卵", "乳"], "set": true },
+        { "id": "jalapeno", "name": "ハラペーニョ・ナイト", "desc": "青唐辛子のピクルスとペッパージャックチーズ。辛いもの好きに。", "price": 1250, "tags": ["spicy"], "allergens": ["小麦", "卵", "乳"], "set": true },
+        { "id": "veggie", "name": "畑のキング（ベジ）", "desc": "大豆と根菜のパティ、焼きかぼちゃ、豆乳マヨ。肉を使っていません。", "price": 1180, "tags": ["veggie"], "allergens": ["小麦", "大豆"], "set": true },
+        { "id": "prince", "name": "プリンスバーガー", "desc": "子ども向けの小さめサイズ。ケチャップとチーズだけのシンプルな味。", "price": 680, "tags": ["kids"], "allergens": ["小麦", "乳"], "set": true }
+      ]
+    },
+    {
+      "id": "sides",
+      "label": "サイド",
+      "items": [
+        { "id": "fries", "name": "皮つきポテト", "desc": "北海道産じゃがいもを皮ごとカット。S / Lは店頭でお選びください（予約はSの値段）。", "price": 380, "tags": [], "allergens": [] },
+        { "id": "onion-rings", "name": "オニオンリング", "desc": "厚めの輪切りをビールの衣でさっくり。", "price": 480, "tags": [], "allergens": ["小麦", "卵"] },
+        { "id": "nuggets", "name": "チキンナゲット（6個）", "desc": "鶏むね肉をたたいて丸めた、手づくりのナゲット。", "price": 520, "tags": [], "allergens": ["小麦", "卵"] },
+        { "id": "coleslaw", "name": "コールスロー", "desc": "キャベツと人参を酢でさっぱりと。", "price": 320, "tags": ["veggie"], "allergens": ["卵"] }
+      ]
+    },
+    {
+      "id": "drinks",
+      "label": "ドリンク",
+      "items": [
+        { "id": "lemonade", "name": "自家製レモネード", "desc": "国産レモンを皮ごと漬けたシロップで。", "price": 450, "tags": [], "allergens": [] },
+        { "id": "shake-vanilla", "name": "バニラシェイク", "desc": "ストローが立つくらいの濃さ。", "price": 580, "tags": [], "allergens": ["乳"] },
+        { "id": "cola", "name": "クラフトコーラ", "desc": "スパイスを煮出した自家製シロップのコーラ。", "price": 480, "tags": [], "allergens": [] },
+        { "id": "coffee", "name": "ホットコーヒー", "desc": "近所の焙煎所の深煎り豆。", "price": 380, "tags": [], "allergens": [] }
+      ]
+    }
+  ]
+}
